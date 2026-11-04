@@ -1,0 +1,574 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0E14;
+    --ink-2:#12161F;
+    --paper:#ECEEEA;
+    --paper-dim:#C9CCC4;
+    --kinetic:#875cde;
+    --kinetic-dim:#5e17eb;
+    --verified:#17E3B5;
+    --line: rgba(236,238,234,0.14);
+    --line-dark: rgba(11,14,20,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:900;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:0.92;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{color:inherit; text-decoration:none;}
+  .wrap{ max-width:1240px; margin:0 auto; padding:0 32px; }
+  @media(max-width:640px){ .wrap{padding:0 18px;} }
+
+  .disclaimer-bar{
+    background:var(--kinetic);
+    color:var(--ink);
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:12.5px;
+    letter-spacing:0.03em;
+    text-align:center;
+    padding:9px 16px;
+    position:sticky; top:0; z-index:100;
+  }
+
+  nav{
+    position:sticky; top:33px; z-index:99;
+    background:rgba(11,14,20,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; max-width:1240px; margin:0 auto;
+  }
+  .logo{ font-size:22px; letter-spacing:0.02em; display:flex; align-items:center; gap:8px;}
+  .logo .dot{ width:9px; height:9px; background:var(--verified); border-radius:50%; display:inline-block; box-shadow:0 0 10px var(--verified);}
+  .nav-links{ display:flex; gap:34px; font-size:13.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em;}
+  .nav-links a{ opacity:0.75; transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .cart-btn{
+    display:flex; align-items:center; gap:8px;
+    background:transparent; border:1.5px solid var(--paper); color:var(--paper);
+    padding:9px 16px; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;
+    cursor:pointer; transition:all .2s;
+  }
+  .cart-btn:hover{ background:var(--paper); color:var(--ink); }
+  @media(max-width:900px){ .nav-links{display:none;} }
+
+  .hero{
+    position:relative;
+    padding:100px 0 80px;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(115deg, rgba(255,67,36,0.07) 0px, rgba(255,67,36,0.07) 2px, transparent 2px, transparent 64px);
+    pointer-events:none;
+  }
+  .hero-grid{ position:relative; display:grid; grid-template-columns:1.3fr 1fr; gap:50px; align-items:end;}
+  @media(max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:600;
+    color:var(--verified); letter-spacing:0.12em; margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1.5px; background:var(--verified);}
+  .hero h1{ font-size:clamp(48px,7vw,96px); }
+  .hero h1 .accent{ color:var(--kinetic); -webkit-text-stroke:0; }
+  .hero p.lede{ font-size:17px; color:var(--paper-dim); max-width:480px; margin-top:24px; line-height:1.6;}
+  .hero-cta{ display:flex; gap:14px; margin-top:36px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--kinetic); color:var(--ink); font-weight:800; font-size:14px; text-transform:uppercase;
+    letter-spacing:0.05em; padding:16px 30px; border:none; cursor:pointer; transition:transform .15s, background .2s;
+  }
+  .btn-primary:hover{ background:#5e17eb; transform:translateY(-2px);}
+  .btn-ghost{
+    border:1.5px solid var(--line); color:var(--paper); font-weight:700; font-size:14px; text-transform:uppercase;
+    letter-spacing:0.05em; padding:16px 30px; background:transparent; cursor:pointer; transition:border-color .2s;
+  }
+  .btn-ghost:hover{ border-color:var(--paper);}
+
+  .hero-stat-card{
+    background:var(--ink-2); border:1px solid var(--line); padding:28px;
+  }
+  .hero-stat-card .row{ display:flex; justify-content:space-between; align-items:baseline; padding:14px 0; border-bottom:1px solid var(--line);}
+  .hero-stat-card .row:last-child{border-bottom:none;}
+  .hero-stat-card .label{ font-family:'IBM Plex Mono'; font-size:12px; color:var(--paper-dim); text-transform:uppercase; letter-spacing:0.06em;}
+  .hero-stat-card .value{ font-family:'Big Shoulders Display'; font-weight:900; font-size:26px;}
+  .hero-stat-card .value.v{ color:var(--verified);}
+
+  .ticker-band{
+    background:var(--paper); color:var(--ink); border-bottom:1px solid var(--line-dark);
+    overflow:hidden; white-space:nowrap; position:relative;
+  }
+  .ticker-track{
+    display:inline-flex; gap:0; animation:scroll 32s linear infinite;
+  }
+  .ticker-item{
+    font-family:'IBM Plex Mono'; font-size:13px; font-weight:600; padding:13px 34px;
+    display:flex; align-items:center; gap:10px; border-right:1px solid var(--line-dark);
+    text-transform:uppercase; letter-spacing:0.03em;
+  }
+  .ticker-item .ok{ color:#C2410C; font-weight:700;}
+  @keyframes scroll{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+
+  .section{ padding:90px 0; border-bottom:1px solid var(--line); }
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:48px; gap:24px; flex-wrap:wrap;}
+  .section-head h2{ font-size:clamp(32px,4.5vw,52px);}
+  .section-head p{ color:var(--paper-dim); max-width:380px; font-size:14.5px; line-height:1.6;}
+
+  .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  @media(max-width:900px){ .grid{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:600px){ .grid{grid-template-columns:1fr;} }
+  .card{ background:var(--ink); padding:28px; display:flex; flex-direction:column; gap:16px; position:relative; transition:background .2s;}
+  .card:hover{ background:var(--ink-2); }
+  .card-top{ display:flex; justify-content:space-between; align-items:flex-start;}
+  .badge{
+    font-family:'IBM Plex Mono'; font-size:10.5px; font-weight:600; color:var(--verified);
+    border:1px solid rgba(23,227,181,0.4); padding:4px 8px; letter-spacing:0.05em;
+  }
+  .badge.pending{ color:#FFB020; border-color:rgba(255,176,32,0.45);}
+  .purity{ font-family:'Big Shoulders Display'; font-weight:900; font-size:15px; color:var(--kinetic);}
+  .card h3{ font-size:26px; margin-top:4px;}
+  .card .formula{ font-family:'IBM Plex Mono'; font-size:12px; color:var(--paper-dim); letter-spacing:0.02em;}
+  .card .desc{ font-size:13px; color:var(--paper-dim); line-height:1.6; flex:1;}
+  .card-foot{ display:flex; justify-content:space-between; align-items:center; padding-top:14px; border-top:1px solid var(--line);}
+  .price{ font-family:'Big Shoulders Display'; font-weight:900; font-size:22px;}
+  .price span{ font-size:12px; font-family:'IBM Plex Mono'; color:var(--paper-dim); font-weight:500; margin-left:4px;}
+  .add-btn{
+    background:transparent; border:1.5px solid var(--paper); color:var(--paper); font-size:12px; font-weight:700;
+    text-transform:uppercase; letter-spacing:0.05em; padding:10px 16px; cursor:pointer; transition:all .2s;
+  }
+  .add-btn:hover{ background:var(--verified); border-color:var(--verified); color:var(--ink);}
+  .add-btn.added{ background:var(--verified); border-color:var(--verified); color:var(--ink);}
+
+  .trust-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:36px;}
+  @media(max-width:900px){ .trust-grid{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:560px){ .trust-grid{grid-template-columns:1fr;} }
+  .trust-num{ font-family:'Big Shoulders Display'; font-weight:900; font-size:44px; color:var(--kinetic);}
+  .trust-item h4{ font-family:'Inter'; text-transform:uppercase; letter-spacing:0.05em; font-size:13px; font-weight:700; margin:10px 0 8px;}
+  .trust-item p{ font-size:13.5px; color:var(--paper-dim); line-height:1.6;}
+
+  .disclosure{
+    background:var(--ink-2); border:1px solid var(--line); padding:36px; font-size:13px; color:var(--paper-dim); line-height:1.8;
+  }
+  .disclosure strong{ color:var(--paper); }
+
+  footer{ padding:56px 0 40px; }
+  .foot-grid{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px; padding-bottom:36px; border-bottom:1px solid var(--line); margin-bottom:26px;}
+  .foot-col h5{ font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--paper-dim); margin-bottom:14px;}
+  .foot-col a{ display:block; font-size:13.5px; margin-bottom:9px; opacity:0.85;}
+  .foot-col a:hover{ opacity:1; color:var(--verified);}
+  .foot-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--paper-dim); font-family:'IBM Plex Mono';}
+
+  .overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,0.5); opacity:0; pointer-events:none; transition:opacity .25s; z-index:200;
+  }
+  .overlay.open{ opacity:1; pointer-events:auto;}
+  .drawer{
+    position:fixed; top:0; right:-420px; width:400px; max-width:90vw; height:100%; background:var(--ink-2);
+    border-left:1px solid var(--line); z-index:201; transition:right .3s ease; display:flex; flex-direction:column;
+  }
+  .drawer.open{ right:0; }
+  .drawer-head{ padding:24px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;}
+  .drawer-head h3{ font-size:22px;}
+  .close-x{ background:none; border:none; color:var(--paper); font-size:22px; cursor:pointer; line-height:1;}
+  .drawer-items{ flex:1; overflow-y:auto; padding:12px 24px;}
+  .drawer-item{ display:none; justify-content:space-between; align-items:center; padding:16px 0; border-bottom:1px solid var(--line); gap:10px;}
+  .drawer-item .di-name{ font-size:14px; font-weight:600;}
+  .drawer-item .di-sub{ font-size:11.5px; color:var(--paper-dim); font-family:'IBM Plex Mono';}
+  .qty-ctrl{ display:flex; align-items:center; gap:8px;}
+  .qty-ctrl button{ width:24px; height:24px; background:transparent; border:1px solid var(--line); color:var(--paper); cursor:pointer;}
+  .empty-cart{ padding:60px 20px; text-align:center; color:var(--paper-dim); font-size:14px;}
+  .drawer-foot{ padding:24px; border-top:1px solid var(--line);}
+  .drawer-total{ display:flex; justify-content:space-between; font-family:'Big Shoulders Display'; font-weight:900; font-size:22px; margin-bottom:16px;}
+  .checkout-btn{
+    width:100%; background:var(--kinetic); color:var(--ink); border:none; padding:16px; font-weight:800; text-transform:uppercase;
+    letter-spacing:0.05em; font-size:14px; cursor:pointer;
+  }
+  .drawer-disclaimer{ font-size:10.5px; color:var(--paper-dim); margin-top:12px; line-height:1.5; font-family:'IBM Plex Mono';}
+</style>
+
+<div class="disclaimer-bar">FOR LABORATORY RESEARCH USE ONLY — NOT FOR HUMAN CONSUMPTION — ALL COMPOUNDS SOLD STRICTLY FOR IN-VITRO / RESEARCH PURPOSES</div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">EMBOLDEN<span class="dot"></span>LABS</div>
+    <div class="nav-links">
+      <a href="#catalog">Catalog</a>
+      <a href="#coa">Verification</a>
+      <a href="#trust">Standards</a>
+      <a href="#legal">Compliance</a>
+    </div>
+    <button class="cart-btn" id="open-cart" type="button">CART <span id="cart-count">(0)</span></button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">THIRD-PARTY TESTING &nbsp;/&nbsp; COAs IN PROGRESS</div>
+      <h1>PURITY IS<br>THE ONLY<br><span class="accent">METRIC</span> THAT<br>MATTERS.</h1>
+      <p class="lede">Research-grade lyophilized peptides, cold-chain shipped. Independent third-party testing is underway and Certificates of Analysis are being published as each batch clears.</p>
+      <div class="hero-cta">
+        <a href="#catalog"><button class="btn-primary" type="button">Browse Catalog</button></a>
+        <a href="#coa"><button class="btn-ghost" type="button">COA Status</button></a>
+      </div>
+    </div>
+    <div class="hero-stat-card">
+      <div class="row"><span class="label">COA Status</span><span class="value v">IN PROGRESS</span></div>
+      <div class="row"><span class="label">Testing Method</span><span class="value">HPLC</span></div>
+      <div class="row"><span class="label">Cold-Chain Fulfillment</span><span class="value">24 HR</span></div>
+      <div class="row"><span class="label">Testing Lab</span><span class="value">THIRD-PARTY</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-band">
+  <div class="ticker-track">
+    <span class="ticker-item">BPC-157 <span class="ok">● COA IN PROGRESS</span> HPLC PENDING</span>
+    <span class="ticker-item">TB-500 <span class="ok">● COA IN PROGRESS</span> HPLC PENDING</span>
+    <span class="ticker-item">GHK-Cu <span class="ok">● COA IN PROGRESS</span> HPLC PENDING</span>
+    <span class="ticker-item">Ipamorelin <span class="ok">● COA IN PROGRESS</span> HPLC PENDING</span>
+    <span class="ticker-item">Semaglutide <span class="ok">● COA IN PROGRESS</span> HPLC PENDING</span>
+    <span class="ticker-item">Melanotan II <span class="ok">● COA IN PROGRESS</span> HPLC PENDING</span>
+    <span class="ticker-item">BPC-157 <span class="ok">● COA IN PROGRESS</span> HPLC PENDING</span>
+    <span class="ticker-item">TB-500 <span class="ok">● COA IN PROGRESS</span> HPLC PENDING</span>
+    <span class="ticker-item">GHK-Cu <span class="ok">● COA IN PROGRESS</span> HPLC PENDING</span>
+    <span class="ticker-item">Ipamorelin <span class="ok">● COA IN PROGRESS</span> HPLC PENDING</span>
+    <span class="ticker-item">Semaglutide <span class="ok">● COA IN PROGRESS</span> HPLC PENDING</span>
+    <span class="ticker-item">Melanotan II <span class="ok">● COA IN PROGRESS</span> HPLC PENDING</span>
+
+  </div>
+</div>
+
+<section class="section" id="catalog">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Research<br>Catalog</h2>
+      <p>Batch-specific Certificates of Analysis are in progress and will be posted per SKU as results come in. Compounds listed for laboratory and research applications only.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-top">
+          <span class="badge pending">COA IN PROGRESS</span>
+          <span class="purity">PURITY: PENDING</span>
+        </div>
+        <div>
+          <h3>BPC-157</h3>
+          <div class="formula">C62H98N16O22 · 5mg vial</div>
+        </div>
+        <div class="desc">Pentadecapeptide sequence, lyophilized powder. Common reference standard in gastric and connective-tissue research models.</div>
+        <div class="card-foot">
+          <div class="price">$34<span>/ vial</span></div>
+          <button class="add-btn" type="button" data-id="p1">Add</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <span class="badge pending">COA IN PROGRESS</span>
+          <span class="purity">PURITY: PENDING</span>
+        </div>
+        <div>
+          <h3>TB-500</h3>
+          <div class="formula">Thymosin Beta-4 Frag · 5mg vial</div>
+        </div>
+        <div class="desc">Synthetic fragment used in cell-migration and actin-regulation studies.</div>
+        <div class="card-foot">
+          <div class="price">$42<span>/ vial</span></div>
+          <button class="add-btn" type="button" data-id="p2">Add</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <span class="badge pending">COA IN PROGRESS</span>
+          <span class="purity">PURITY: PENDING</span>
+        </div>
+        <div>
+          <h3>GHK-Cu</h3>
+          <div class="formula">C14H24N6O4Cu · 50mg vial</div>
+        </div>
+        <div class="desc">Copper peptide complex widely referenced in dermal fibroblast and wound-model literature.</div>
+        <div class="card-foot">
+          <div class="price">$29<span>/ vial</span></div>
+          <button class="add-btn" type="button" data-id="p3">Add</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <span class="badge pending">COA IN PROGRESS</span>
+          <span class="purity">PURITY: PENDING</span>
+        </div>
+        <div>
+          <h3>Ipamorelin</h3>
+          <div class="formula">C38H49N9O5 · 5mg vial</div>
+        </div>
+        <div class="desc">Pentapeptide ghrelin-receptor agonist, standard in secretagogue research panels.</div>
+        <div class="card-foot">
+          <div class="price">$38<span>/ vial</span></div>
+          <button class="add-btn" type="button" data-id="p4">Add</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <span class="badge pending">COA IN PROGRESS</span>
+          <span class="purity">PURITY: PENDING</span>
+        </div>
+        <div>
+          <h3>Semaglutide</h3>
+          <div class="formula">C187H291N45O59 · 5mg vial</div>
+        </div>
+        <div class="desc">GLP-1 receptor agonist analog used in metabolic and receptor-binding research.</div>
+        <div class="card-foot">
+          <div class="price">$89<span>/ vial</span></div>
+          <button class="add-btn" type="button" data-id="p5">Add</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <span class="badge pending">COA IN PROGRESS</span>
+          <span class="purity">PURITY: PENDING</span>
+        </div>
+        <div>
+          <h3>Melanotan II</h3>
+          <div class="formula">C50H69N15O9 · 10mg vial</div>
+        </div>
+        <div class="desc">Cyclic heptapeptide, referenced in melanocortin receptor research literature.</div>
+        <div class="card-foot">
+          <div class="price">$31<span>/ vial</span></div>
+          <button class="add-btn" type="button" data-id="p6">Add</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="trust">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Built To A<br>Higher Standard</h2>
+      <p>Where we are on testing and documentation, stated plainly.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-num">01</div>
+        <h4>Independent HPLC</h4>
+        <p>Batches are being submitted to an independent third-party lab for HPLC purity testing. Results are in progress.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">02</div>
+        <h4>Cold-Chain Logistics</h4>
+        <p>Insulated packaging and gel packs on every order to protect peptide integrity from dock to doorstep.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">03</div>
+        <h4 id="coa">COAs In Progress</h4>
+        <p>Certificates of Analysis are being compiled for each lot and will be published here once testing is complete.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">04</div>
+        <h4>Research-Only Sales</h4>
+        <p>We sell exclusively for laboratory and research use, with compliance checks on every order.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="legal" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="disclosure">
+      <strong>Research Use Disclosure:</strong> All products offered by EmboldenLabs LLC are sold strictly for laboratory research purposes. These products are <strong>not drugs, dietary supplements, cosmetics, or food</strong>, and are not intended for human or animal consumption, diagnostic use, or clinical application of any kind. Handling should be restricted to qualified professionals in a controlled laboratory environment. By purchasing, the buyer confirms they are acquiring these compounds for legitimate research purposes and will not introduce them into the body of a human or animal. EmboldenLabs LLC makes no claims regarding the safety or efficacy of any compound for any use outside of in-vitro laboratory research.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h5>Catalog</h5>
+        <a href="#">All Compounds</a>
+        <a href="#">Certificates of Analysis</a>
+        <a href="#">Bulk / Institutional Orders</a>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <a href="#">About</a>
+        <a href="#">Lab Partners</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h5>Compliance</h5>
+        <a href="#legal">Research Use Policy</a>
+        <a href="#">Shipping &amp; Handling</a>
+        <a href="#">Terms of Sale</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 EmboldenLabs LLC — FOR RESEARCH USE ONLY.</span>
+      <span>NOT FOR HUMAN OR ANIMAL CONSUMPTION</span>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Cart</h3>
+    <button class="close-x" id="close-cart" type="button">×</button>
+  </div>
+  <div class="drawer-items" id="drawer-items">
+    <div class="empty-cart" id="empty-cart">Your cart is empty.<br>Add a compound to get started.</div>
+    <div class="drawer-item" data-id="p1">
+      <div>
+        <div class="di-name">BPC-157</div>
+        <div class="di-sub">$34 · COA in progress</div>
+      </div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" type="button" data-id="p1" data-delta="-1">−</button>
+        <span class="mono qty-num">0</span>
+        <button class="qty-btn" type="button" data-id="p1" data-delta="1">+</button>
+      </div>
+    </div>
+    <div class="drawer-item" data-id="p2">
+      <div>
+        <div class="di-name">TB-500</div>
+        <div class="di-sub">$42 · COA in progress</div>
+      </div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" type="button" data-id="p2" data-delta="-1">−</button>
+        <span class="mono qty-num">0</span>
+        <button class="qty-btn" type="button" data-id="p2" data-delta="1">+</button>
+      </div>
+    </div>
+    <div class="drawer-item" data-id="p3">
+      <div>
+        <div class="di-name">GHK-Cu</div>
+        <div class="di-sub">$29 · COA in progress</div>
+      </div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" type="button" data-id="p3" data-delta="-1">−</button>
+        <span class="mono qty-num">0</span>
+        <button class="qty-btn" type="button" data-id="p3" data-delta="1">+</button>
+      </div>
+    </div>
+    <div class="drawer-item" data-id="p4">
+      <div>
+        <div class="di-name">Ipamorelin</div>
+        <div class="di-sub">$38 · COA in progress</div>
+      </div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" type="button" data-id="p4" data-delta="-1">−</button>
+        <span class="mono qty-num">0</span>
+        <button class="qty-btn" type="button" data-id="p4" data-delta="1">+</button>
+      </div>
+    </div>
+    <div class="drawer-item" data-id="p5">
+      <div>
+        <div class="di-name">Semaglutide</div>
+        <div class="di-sub">$89 · COA in progress</div>
+      </div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" type="button" data-id="p5" data-delta="-1">−</button>
+        <span class="mono qty-num">0</span>
+        <button class="qty-btn" type="button" data-id="p5" data-delta="1">+</button>
+      </div>
+    </div>
+    <div class="drawer-item" data-id="p6">
+      <div>
+        <div class="di-name">Melanotan II</div>
+        <div class="di-sub">$31 · COA in progress</div>
+      </div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" type="button" data-id="p6" data-delta="-1">−</button>
+        <span class="mono qty-num">0</span>
+        <button class="qty-btn" type="button" data-id="p6" data-delta="1">+</button>
+      </div>
+    </div>
+
+  </div>
+  <div class="drawer-foot">
+    <div class="drawer-total"><span>Total</span><span id="cart-total">$0.00</span></div>
+    <button class="checkout-btn" type="button">Checkout</button>
+    <div class="drawer-disclaimer">By checking out you confirm these compounds are for laboratory research use only and will not be used for human or animal consumption.</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var prices = {"p1": 34, "p2": 42, "p3": 29, "p4": 38, "p5": 89, "p6": 31};
+  var cart = {};
+
+  function byId(id) { return document.getElementById(id); }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+
+  function render() {
+    var total = 0;
+    var count = 0;
+    each(document.querySelectorAll('.drawer-item'), function (row) {
+      var id = row.getAttribute('data-id');
+      var qty = cart[id] || 0;
+      row.style.display = qty ? 'flex' : 'none';
+      row.querySelector('.qty-num').textContent = qty;
+      total += prices[id] * qty;
+      count += qty;
+    });
+    byId('cart-count').textContent = '(' + count + ')';
+    byId('cart-total').textContent = '$' + total.toFixed(2);
+    byId('empty-cart').style.display = count ? 'none' : 'block';
+  }
+
+  function changeQty(id, delta) {
+    cart[id] = Math.max((cart[id] || 0) + delta, 0);
+    render();
+  }
+
+  function toggleCart(open) {
+    byId('drawer').classList.toggle('open', open);
+    byId('overlay').classList.toggle('open', open);
+  }
+
+  each(document.querySelectorAll('.add-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      changeQty(btn.getAttribute('data-id'), 1);
+      btn.textContent = 'Added';
+      btn.classList.add('added');
+      setTimeout(function () {
+        btn.textContent = 'Add';
+        btn.classList.remove('added');
+      }, 900);
+    });
+  });
+
+  each(document.querySelectorAll('.qty-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      changeQty(btn.getAttribute('data-id'), parseInt(btn.getAttribute('data-delta'), 10));
+    });
+  });
+
+  byId('open-cart').addEventListener('click', function () { toggleCart(true); });
+  byId('close-cart').addEventListener('click', function () { toggleCart(false); });
+  byId('overlay').addEventListener('click', function () { toggleCart(false); });
+
+  render();
+})();
+</script>
+
+
