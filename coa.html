@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificates of Analysis - EmboldenLabs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="js/age-gate.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="coa-page-body">
+  <div class="disclaimer-bar">
+    FOR LABORATORY RESEARCH USE ONLY — NOT FOR HUMAN CONSUMPTION — ALL COMPOUNDS SOLD STRICTLY FOR IN-VITRO RESEARCH
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img class="brand-mark" src="img/LOGO.png" alt="EmboldenLabs logo" />
+        <div class="brand-text">EMBOLDEN<span>LABS</span></div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html#catalog">Products</a>
+        <a href="coa.html" class="active">COAs</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#about">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="coa-nav-cart" href="index.html#catalog">Shop Compounds</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="coa-page">
+    <div class="wrap">
+      <header class="coa-hero">
+        <p class="coa-eyebrow">Certificate library</p>
+        <h1>Independent testing.<br /><span>Every batch matters.</span></h1>
+        <p class="coa-lede">
+          EmboldenLabs is completing batch-specific third-party analysis for our research compounds.
+          Certificates of Analysis will be published here as testing clears.
+        </p>
+
+        <div class="coa-stats">
+          <div><strong>5</strong><span>Compounds</span></div>
+          <div><strong>HPLC/MS</strong><span>Testing methods</span></div>
+          <div><strong>99%+</strong><span>Target purity</span></div>
+          <div><strong>In progress</strong><span>COA status</span></div>
+        </div>
+      </header>
+
+      <div class="coa-tools">
+        <label class="coa-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input type="search" id="coa-search" placeholder="Search compounds" autocomplete="off" aria-label="Search compounds" />
+        </label>
+        <p class="coa-count" id="coa-count" aria-live="polite">5 compounds</p>
+      </div>
+
+      <div class="coa-grid" id="coa-grid">
+      </div>
+
+      <p class="coa-empty" id="coa-empty" hidden>No compounds match that search.</p>
+    </div>
+  </main>
+
+  <footer class="dark-footer">
+    <div class="wrap">
+      <div class="df-top">
+        <div class="df-brand-col">
+          <a href="index.html" class="brand dark-brand">
+            <img class="brand-mark" src="img/LOGO.png" alt="EmboldenLabs logo" />
+            <div class="brand-text">EMBOLDEN<span>LABS</span></div>
+          </a>
+          <p>Batch-specific Certificates of Analysis will be posted as independent laboratory testing is completed.</p>
+        </div>
+        <div class="df-col"><h5>POPULAR</h5><a href="index.html#catalog">Shop</a><a href="coa.html">COAs</a></div>
+        <div class="df-col"><h5>USEFUL LINKS</h5><a href="index.html#about">About Us</a><a href="track.html">Track Your Order</a><a href="index.html#faq">FAQ</a></div>
+        <div class="df-col"><h5>COMPLIANCE</h5><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="refunds.html">Refunds &amp; Returns</a><a href="shipping.html">Shipping Policy</a><a href="ruo.html">RUO Agreement</a></div>
+      </div>
+      <div class="df-bottom">
+        <span>© 2026 EmboldenLabs LLC — FOR RESEARCH USE ONLY.</span>
+        <span>NOT FOR HUMAN OR ANIMAL CONSUMPTION</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const COA_PRODUCTS = [
+      { id: 'ghk-cu', name: 'GHK-Cu', subtitle: 'Copper Peptide · 50mg Vial', image: 'img/GHKCutransparent.png', search: 'ghk-cu copper peptide' },
+      { id: 'el3', name: 'EL3', subtitle: 'Research Grade Peptide · 10mg Vial', image: 'img/EL3transparent.png', search: 'el3 research peptide' },
+      { id: 'tesamorelin', name: 'Tesamorelin', subtitle: 'Lyophilized Peptide · 10mg Vial', image: 'img/Tesamorelintransparent.png', search: 'tesamorelin research peptide' },
+      { id: 'wolverine', name: 'Wolverine', subtitle: 'Research Peptide Blend · 10mg Vial', image: 'img/Wolverinetransparent.png', search: 'wolverine research peptide blend' },
+      { id: 'mots-c', name: 'MOTS-C', subtitle: 'Mitochondrial Peptide · 10mg Vial', image: 'img/MOTSCtransparent.png', search: 'mots-c mitochondrial peptide' }
+    ];
+
+    const grid = document.getElementById('coa-grid');
+    const search = document.getElementById('coa-search');
+    const count = document.getElementById('coa-count');
+    const empty = document.getElementById('coa-empty');
+
+    function renderCards(query = '') {
+      const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const visible = COA_PRODUCTS.filter(product =>
+        terms.every(term => product.search.includes(term))
+      );
+
+      grid.innerHTML = visible.map(product => `
+        <article class="coa-card">
+          <div class="coa-card-head">
+            <a class="coa-photo" href="product.html?id=${product.id}" aria-label="View ${product.name}">
+              <img src="${product.image}" alt="${product.name} research peptide vial" />
+            </a>
+            <div class="coa-product">
+              <h2>${product.name}</h2>
+              <p>${product.subtitle}</p>
+              <span>Batch verification pending</span>
+            </div>
+          </div>
+          <div class="coa-status">
+            <span class="coa-status-dot"></span>
+            <div>
+              <strong>COA in progress</strong>
+              <small>Independent analysis underway</small>
+            </div>
+          </div>
+          <div class="coa-card-actions">
+            <button type="button" class="coa-view-btn" disabled>COA unavailable</button>
+            <a class="coa-product-btn" href="product.html?id=${product.id}">View Product</a>
+          </div>
+        </article>
+      `).join('');
+
+      count.textContent = visible.length + (visible.length === 1 ? ' compound' : ' compounds');
+      empty.hidden = visible.length > 0;
+    }
+
+    search.addEventListener('input', event => renderCards(event.target.value));
+    renderCards();
+  </script>
+</body>
+</html>

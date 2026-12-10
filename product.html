@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EmboldenLabs — Product Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="js/age-gate.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="disclaimer-bar">
+    FOR LABORATORY RESEARCH USE ONLY — NOT FOR HUMAN CONSUMPTION — ALL COMPOUNDS SOLD STRICTLY FOR IN-VITRO RESEARCH
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img class="brand-mark" src="img/LOGO.png" alt="EmboldenLabs logo" />
+        <div class="brand-text">EMBOLDEN<span>LABS</span></div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html#catalog">Products</a>
+        <a href="coa.html">COAs</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#about">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="open-cart" type="button" aria-label="Open Cart">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  
+
+  <main class="wrap">
+    <div class="breadcrumb">
+      <a href="index.html">← Back to All Compounds</a>
+    </div>
+
+    <!-- Main 2-Column Product Hero -->
+    <section class="pdp-hero">
+      <div class="pdp-media">
+        <span class="pdp-pill-badge left">🇺🇸 USA MADE</span>
+        <span class="pdp-pill-badge right">✓ 99%+ PURITY</span>
+        <img id="pdp-img" src="" alt="Research peptide vial" />
+      </div>
+
+      <div class="pdp-info">
+        <h1 class="pdp-title" id="pdp-title">—</h1>
+        <div class="pdp-status-row">
+          <p class="pdp-sub">For Research Use Only</p>
+          <button type="button" class="pdp-in-stock" id="pdp-in-stock" aria-label="Product in stock">
+            <span class="pdp-stock-dot" aria-hidden="true"></span>
+            <span>In stock</span>
+          </button>
+        </div>
+
+        <div class="pdp-label-row">
+          <span class="pdp-label">NET CONTENT</span>
+          <button type="button" class="clear-btn" id="clear-mg">Clear</button>
+        </div>
+        <div class="mg-pills" id="mg-pills"></div>
+
+        <div class="pdp-price-bar">
+          <div class="pdp-prices">
+            <span class="pdp-old" id="pdp-old">$0.00</span>
+            <span class="pdp-now" id="pdp-now">$0.00</span>
+          </div>
+          <div class="pdp-stepper">
+            <button type="button" id="step-minus">−</button>
+            <span id="step-val">1</span>
+            <button type="button" id="step-plus">+</button>
+          </div>
+        </div>
+
+        <div class="pdp-label">CHOOSE YOUR QUANTITY</div>
+        <div class="bundle-grid" id="bundle-grid"></div>
+
+        <div class="pdp-cta-row">
+          <button type="button" class="pdp-add-btn" id="pdp-add-btn">Add to cart</button>
+          <button type="button" class="pdp-coa-btn" id="pdp-coa-btn">📄 COA</button>
+        </div>
+
+        <div class="pdp-perks">
+          <div class="perk-row">
+            <span class="perk-icon">⏱</span>
+            <div>
+              <strong>Order within <span id="ship-timer">18h 25m 00s</span> — ships tomorrow</strong>
+              <p>Cutoff 1:00 PM PT (4:00 PM ET)</p>
+            </div>
+          </div>
+          <div class="perk-row">
+            <span class="perk-icon">🚚</span>
+            <div>
+              <strong id="delivery-est">Arrives in 3–5 business days</strong>
+              <p>Free standard shipping on orders over $100</p>
+            </div>
+          </div>
+          <div class="perk-row">
+            <span class="perk-icon">🛡</span>
+            <div>
+              <strong>Free shipment protection</strong>
+              <p>Lost, stolen, or damaged shipments are replaced</p>
+            </div>
+          </div>
+          <div class="perk-row">
+            <span class="perk-icon">✓</span>
+            <div>
+              <strong>30 Day Quality Guarantee</strong>
+              <p>Verified third-party purity on every batch</p>
+            </div>
+          </div>
+          <div class="perk-pay">
+            <span>🔒 SECURE CHECKOUT</span>
+            <div class="pay-tags">
+              <span>VISA</span><span>MC</span><span>AMEX</span><span>DISCOVER</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Details -->
+    <section class="nl-sp-section nl-sp-section--details">
+      <div class="nl-sp-section-head">
+        <span class="nl-sp-section-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 2v6a4 4 0 0 1-.8 2.4L4 16a3 3 0 0 0 2.4 4.8h11.2A3 3 0 0 0 20 16l-4.2-5.6A4 4 0 0 1 15 8V2"></path>
+            <path d="M8 2h8"></path>
+            <path d="M7 15h10"></path>
+          </svg>
+        </span>
+        <div>
+          <h2>Product Details</h2>
+          <p class="nl-sp-section-sub">Third-party tested · Technical specifications</p>
+        </div>
+      </div>
+      <div class="nl-sp-detbar nl-sp-detbar--many">
+        <div class="nl-sp-detbar-item nl-sp-detbar-name"><span>Compound</span><strong id="detail-compound">—</strong></div>
+        <div class="nl-sp-detbar-item"><span>Type</span><strong id="detail-type">—</strong></div>
+        <div class="nl-sp-detbar-item"><span>Category</span><strong id="detail-category">Research peptide</strong></div>
+        <div class="nl-sp-detbar-item"><span>Composition</span><strong id="detail-composition">Lyophilized peptide</strong></div>
+        <div class="nl-sp-detbar-item"><span>Purity</span><strong>Target 99%+</strong></div>
+        <div class="nl-sp-detbar-item"><span>Form</span><strong>Lyophilized powder</strong></div>
+      </div>
+    </section>
+
+    <!-- Frequently Researched Together -->
+    <section class="pdp-section">
+      <div class="pdp-sec-head">
+        <h2>Frequently Researched Together</h2>
+        <p class="pdp-sec-sub">MOST OFTEN ORDERED TOGETHER WITH THIS COMPOUND</p>
+      </div>
+      <div class="related-grid" id="related-grid"></div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="pdp-section center-text">
+      <div class="eyebrow">REVIEWS</div>
+      <h2 class="section-title">Real customers, real reviews</h2>
+      <p class="reviews-count">Verified laboratory &amp; research feedback</p>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <div class="rev-author">Cynthia C.</div>
+          <div class="rev-verified">Verified Researcher</div>
+          <h4>Fast cold-chain shipping</h4>
+          <p>Always quick shipment and delivery, great quality, and reliable packaging. Will always recommend!</p>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <div class="rev-author">Dave M.</div>
+          <div class="rev-verified">Verified Researcher</div>
+          <h4>Amazing experience</h4>
+          <p>Very fast fulfillment and high purity research compounds. Clear labeling and documentation.</p>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <div class="rev-author">Brayton B.</div>
+          <div class="rev-verified">Verified Researcher</div>
+          <h4>Consistent batch quality</h4>
+          <p>Great product and responsive customer support every single time we order for our lab.</p>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <div class="rev-author">Uelese P.</div>
+          <div class="rev-verified">Verified Researcher</div>
+          <h4>Clean presentation</h4>
+          <p>Arrived sealed and well-protected. Straightforward ordering and transparent testing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Test Results / COA Card -->
+    <section class="pdp-section center-text" id="coa-section">
+      <div class="eyebrow">VERIFIED TEST RESULTS</div>
+      <h2 class="section-title">Every batch, independently verified.</h2>
+      <p class="reviews-count">Each batch is submitted to an independent third-party laboratory for HPLC &amp; mass-spec testing.</p>
+
+      <div class="coa-dark-card">
+        <div class="coa-lab-row">
+          <div class="coa-lab-icon">EL</div>
+          <div>
+            <strong>Third-Party Analytical Lab</strong>
+            <span>Independent HPLC Verification</span>
+          </div>
+        </div>
+        <div class="coa-card-label">CERTIFICATE OF ANALYSIS — <span id="coa-card-compound">COMPOUND</span></div>
+        <div class="coa-big-stat">99%+</div>
+        <div class="coa-card-sub">TARGET PURITY BY HPLC · BATCH REPORT IN PROGRESS</div>
+        <button type="button" class="coa-dark-btn" id="open-coa-from-card">View Batch Status</button>
+      </div>
+    </section>
+
+    <!-- Important Research Notice -->
+    <section class="pdp-section" id="notice">
+      <div class="notice-card">
+        <div class="notice-title">⚠ IMPORTANT RESEARCH NOTICE</div>
+        <p><strong>Not for human consumption.</strong> This product is sold exclusively as a research reagent for in-vitro and laboratory use by qualified researchers. It is not a drug, supplement, or cosmetic, is not intended for human or veterinary use, and is not intended to diagnose, treat, cure, or prevent any disease. No dosing, administration, or benefit claims are made or implied.</p>
+        <p style="margin-top:10px;">By purchasing this product, you confirm that you are a qualified researcher and will use it in accordance with all applicable laws and regulations.</p>
+      </div>
+    </section>
+
+    <!-- 10% Off Club Banner -->
+    <section class="pdp-section">
+      <div class="club-banner">
+        <div class="club-top">
+          <div>
+            <h2>Get <span>10% off</span> your first order.</h2>
+            <p>New compounds, restocks, and COAs first. One code, straight to your inbox.</p>
+          </div>
+          <span class="club-pill">EMBOLDEN LABS CLUB</span>
+        </div>
+        <form class="club-form" id="club-form">
+          <input type="email" id="club-email" placeholder="you@email.com" required />
+          <button type="submit">Get my 10% off →</button>
+        </form>
+        <div class="club-msg" id="club-msg"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dark-footer" id="legal">
+    <div class="wrap">
+      <div class="df-top">
+        <div class="df-brand-col">
+          <a href="index.html" class="brand dark-brand">
+            <img class="brand-mark" src="img/LOGO.png" alt="EmboldenLabs logo" />
+            <div class="brand-text">EMBOLDEN<span>LABS</span></div>
+          </a>
+          <p>EmboldenLabs is a trusted supplier of research-use-only compounds, built around batch-specific quality standards and independent analytical testing.</p>
+        </div>
+
+        <div class="df-col">
+          <h5>POPULAR</h5>
+          <a href="index.html#catalog">Shop</a>
+          <a href="coa.html">COAs</a>
+        </div>
+
+        <div class="df-col">
+          <h5>USEFUL LINKS</h5>
+          <a href="index.html#about">About Us</a>
+          <a href="track.html">Track Your Order</a>
+          <a href="index.html#faq">FAQ</a>
+        </div>
+
+        <div class="df-col">
+          <h5>CONNECT</h5>
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="refunds.html">Refunds &amp; Returns Policy</a>
+          <a href="shipping.html">Shipping Policy</a>
+          <a href="ruo.html">RUO Agreement</a>
+        </div>
+      </div>
+
+      <div class="fda-box">
+        <div class="fda-label">FDA Disclaimer</div>
+        <div class="fda-text">
+          <p>Statements made regarding our products have <strong>not been evaluated by the U.S. Food and Drug Administration</strong>. These products are <strong>not intended to diagnose, treat, cure, or prevent any disease</strong>. Product information is provided for laboratory research purposes only.</p>
+          <a href="terms.html" class="fda-link">Read the full disclaimer</a>
+        </div>
+        <div class="fda-text">
+          <p>All products are sold strictly for laboratory research by qualified professionals and are <strong>not for human, veterinary, or food use</strong>. EmboldenLabs LLC is a chemical supplier, not a compounding pharmacy or outsourcing facility.</p>
+        </div>
+      </div>
+
+      <div class="df-bottom">
+        <span>© 2026 EmboldenLabs LLC — FOR RESEARCH USE ONLY.</span>
+        <span>NOT FOR HUMAN OR ANIMAL CONSUMPTION</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Cart Drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <h3 id="cart-drawer-title">Your Cart (0)</h3>
+      <div class="drawer-head-actions">
+        <button class="cart-clear-btn" id="clear-cart" type="button">Clear</button>
+        <button class="close-btn" id="close-cart" type="button">×</button>
+      </div>
+    </div>
+    <div class="drawer-items" id="drawer-items"></div>
+    <div class="drawer-foot">
+      <button type="button" class="cart-coupon-toggle" id="cart-coupon-toggle">
+        <span>Add Promo Code</span><span aria-hidden="true">⌄</span>
+      </button>
+      <div class="cart-coupon-row" id="cart-coupon-row" hidden>
+        <input type="text" id="cart-coupon-input" placeholder="Promo code" />
+        <button type="button" id="cart-coupon-apply">Apply</button>
+      </div>
+      <div class="cart-gift-meter">
+        <div class="cart-gift-head">
+          <strong>Free Shipping Meter</strong>
+          <span id="cart-gift-status">Add $100.00 more for free shipping</span>
+        </div>
+        <div class="cart-gift-track"><span id="cart-gift-fill"></span></div>
+        <div class="cart-gift-goals"><span>$100 Free Shipping</span><span>$200 2-Day Shipping</span></div>
+      </div>
+      <div class="cart-shipline">
+        <span id="cart-ship-day">Ships in 1–2 business days</span>
+        <span id="cart-arrival">Estimated arrival 3–5 business days</span>
+      </div>
+      <div class="drawer-total">
+        <span>Subtotal</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+      <div class="cart-protection-row"><span>Shipment Protection <small>Included</small></span><span>Free</span></div>
+      <div class="cart-total-row"><span>Total</span><span id="cart-grand-total">$0.00</span></div>
+      <button class="checkout-btn" id="checkout-btn" type="button">Proceed to Checkout</button>
+      <div class="drawer-note">
+        By checking out you confirm these compounds are for laboratory research use only.
+      </div>
+    </div>
+  </aside>
+
+  <!-- COA Modal -->
+  <div class="modal" id="coa-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-badge">THIRD-PARTY ANALYTICAL REPORT</span>
+          <h3 class="modal-title" id="coa-title">Compound COA</h3>
+        </div>
+        <button class="close-btn" id="close-coa" type="button">×</button>
+      </div>
+      <div class="coa-rows">
+        <div class="coa-row"><span>Compound</span><span id="coa-name">—</span></div>
+        <div class="coa-row"><span>Net Content</span><span id="coa-size">—</span></div>
+        <div class="coa-row"><span>Testing Method</span><span>HPLC / MS</span></div>
+        <div class="coa-row"><span>Batch Status</span><span style="color:#1463d6;">COA IN PROGRESS</span></div>
+      </div>
+      <p class="modal-desc">
+        Independent third-party purity testing is currently underway for this lot. The full PDF Certificate of Analysis will be linked here immediately upon laboratory release.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 'ghk-cu',
+        name: 'GHK-Cu',
+        subtitle: 'Copper Peptide · 50mg Vial',
+        oldPrice: 57.44,
+        price: 49.95,
+        image: 'img/GHKCU.jpeg',
+        type: 'Copper peptide',
+        composition: 'Lyophilized GHK-Cu research peptide',
+        mgOptions: [
+          { label: '50MG', mult: 1, image: 'img/GHKCU50mg.png' },
+          { label: '100MG', mult: 1.8, image: 'img/GHKCU100mg.png' }
+        ]
+      },
+      {
+        id: 'el3',
+        name: 'EL3',
+        subtitle: 'Research Grade Peptide · 10mg Vial',
+        oldPrice: 74.69,
+        price: 64.95,
+        image: 'img/EL3.jpeg',
+        type: 'Research peptide',
+        composition: 'Lyophilized EL3 research peptide',
+        mgOptions: [
+          { label: '5MG', mult: 0.7, image: 'img/EL35mg.png' },
+          { label: '10MG', mult: 1, image: 'img/EL310mg.png' },
+          { label: '20MG', mult: 1.75, image: 'img/EL320mg.png' },
+          { label: '30MG', mult: 2.4, image: 'img/EL330mg.png' }
+        ]
+      },
+      {
+        id: 'tesamorelin',
+        name: 'Tesamorelin',
+        subtitle: 'Lyophilized Peptide · 10mg Vial',
+        oldPrice: 80.44,
+        price: 69.95,
+        image: 'img/Teasmorelin.jpeg',
+        type: 'Lyophilized peptide',
+        composition: 'Lyophilized Tesamorelin research peptide',
+        mgOptions: [
+          { label: '5MG', mult: 0.7, image: 'img/Tesamorelin5mg.png' },
+          { label: '10MG', mult: 1, image: 'img/Tesamorelin10mg.png' },
+          { label: '20MG', mult: 1.8, image: 'img/Tesamorelin20mg.png' }
+        ]
+      },
+      {
+        id: 'wolverine',
+        name: 'Wolverine',
+        subtitle: 'Research Peptide Blend · 10mg Vial',
+        oldPrice: 68.90,
+        price: 59.95,
+        image: 'img/Wolverine.jpeg',
+        type: 'Research peptide blend',
+        composition: 'Lyophilized Wolverine research peptide blend',
+        mgOptions: [
+          { label: '10MG', mult: 1, image: 'img/Wolverine10mg.png' },
+          { label: '20MG', mult: 1.8, image: 'img/Wolverine20mg.png' }
+        ]
+      },
+      {
+        id: 'mots-c',
+        name: 'MOTS-C',
+        subtitle: 'Mitochondrial Peptide · 10mg Vial',
+        oldPrice: 63.16,
+        price: 54.95,
+        image: 'img/MOTSC.jpeg',
+        type: 'Mitochondrial peptide',
+        composition: 'Lyophilized MOTS-C research peptide',
+        mgOptions: [
+          { label: '10MG', mult: 1, image: 'img/MOTSC10mg.png' },
+          { label: '20MG', mult: 1.75, image: 'img/MOTSC20mg.png' },
+          { label: '40MG', mult: 3.1, image: 'img/MOTSC40mg.png' }
+        ]
+      }
+    ];
+
+    const BUNDLES = [
+      { vials: 1, discount: 0.10, badge: 'Save 10%' },
+      { vials: 2, discount: 0.15, badge: 'Save 15%' },
+      { vials: 4, discount: 0.30, badge: 'Save 30%' },
+      { vials: 6, discount: 0.40, badge: 'Save 40%' }
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    const product = PRODUCTS.find(p => p.id === params.get('id')) || PRODUCTS[0];
+
+    let selectedMgIndex = 0;
+    let selectedBundleIndex = 0;
+    let stepperQty = 1;
+    let cart = JSON.parse(localStorage.getItem('embolden_cart') || '{}');
+
+    document.title = product.name + ' — EmboldenLabs';
+    function getSelectedImage() {
+      return product.mgOptions[selectedMgIndex].image || product.image;
+    }
+
+    function updateProductImage() {
+      const image = getSelectedImage();
+      document.getElementById('pdp-img').src = image;
+      document.getElementById('pdp-img').alt = product.name + ' ' + product.mgOptions[selectedMgIndex].label + ' vial';
+    }
+
+    updateProductImage();
+    document.getElementById('pdp-title').textContent = product.name;
+    document.getElementById('coa-card-compound').textContent = product.name.toUpperCase();
+    document.getElementById('detail-compound').textContent = product.name.toUpperCase();
+    document.getElementById('detail-type').textContent = product.type;
+    document.getElementById('detail-composition').textContent = product.composition;
+
+    function getUnitPrice() {
+      return product.price * product.mgOptions[selectedMgIndex].mult;
+    }
+
+    function getUnitOldPrice() {
+      return product.oldPrice * product.mgOptions[selectedMgIndex].mult;
+    }
+
+    function renderMgPills() {
+      const container = document.getElementById('mg-pills');
+      container.innerHTML = product.mgOptions.map((opt, idx) => `
+        <button type="button" class="mg-pill ${idx === selectedMgIndex ? 'active' : ''}" data-mg="${idx}">
+          ${opt.label}
+        </button>
+      `).join('');
+    }
+
+    function renderBundles() {
+      const unit = getUnitPrice();
+      const container = document.getElementById('bundle-grid');
+      const selectedImage = getSelectedImage();
+      container.innerHTML = BUNDLES.map((b, idx) => {
+        const raw = unit * b.vials;
+        const finalPrice = raw * (1 - b.discount);
+        return `
+          <button type="button" class="bundle-card ${idx === selectedBundleIndex ? 'active' : ''}" data-bundle="${idx}">
+            <img src="${selectedImage}" alt="${product.name} ${product.mgOptions[selectedMgIndex].label}" class="bundle-thumb" />
+            <div class="bundle-body">
+              <div class="bundle-vials">${b.vials} ${b.vials === 1 ? 'Vial' : 'Vials'}</div>
+              <div class="bundle-price">
+                <strong>$${finalPrice.toFixed(2)}</strong>
+                <span>$${raw.toFixed(2)}</span>
+              </div>
+              <span class="save-badge">${b.badge}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMainPrice() {
+      const b = BUNDLES[selectedBundleIndex];
+      const finalPrice = getUnitPrice() * b.vials * (1 - b.discount) * stepperQty;
+      const oldPrice = getUnitOldPrice() * b.vials * stepperQty;
+      document.getElementById('pdp-now').textContent = '$' + finalPrice.toFixed(2);
+      document.getElementById('pdp-old').textContent = '$' + oldPrice.toFixed(2);
+      document.getElementById('step-val').textContent = stepperQty;
+    }
+
+    function renderRelated() {
+      const others = PRODUCTS.filter(p => p.id !== product.id);
+      document.getElementById('related-grid').innerHTML = others.map(p => `
+        <article class="related-card">
+          <a href="product.html?id=${p.id}">
+            <img src="${p.image}" alt="${p.name} vial" />
+            <div class="related-name">${p.name}</div>
+            <div class="related-price">$${p.price.toFixed(2)}</div>
+          </a>
+        </article>
+      `).join('');
+    }
+
+    function renderCart() {
+      const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
+      let total = 0;
+      let count = 0;
+
+      if (!entries.length) {
+        document.getElementById('drawer-items').innerHTML =
+          '<div class="empty-cart">Your cart is empty.<br>Add a compound to get started.</div>';
+      } else {
+        document.getElementById('drawer-items').innerHTML = entries.map(([id, qty]) => {
+          const [productId, ...mgParts] = id.split('::');
+          const item = PRODUCTS.find(p => p.id === productId);
+          if (!item) return '';
+          const mg = mgParts.join('::') || item.mgOptions[0].label;
+          total += item.price * qty;
+          count += qty;
+          return `
+            <div class="cart-row">
+              <img class="cart-thumb" src="${item.image}" alt="${item.name}" />
+              <div class="cart-info">
+                <div class="cart-info-name">${item.name}</div>
+                <div class="cart-info-mg">${mg} · ${qty} ${qty === 1 ? 'vial' : 'vials'}</div>
+                <div class="cart-info-price">$${item.price.toFixed(2)} each</div>
+              </div>
+              <div class="qty-ctrl">
+                <button type="button" data-qty="${id}" data-delta="-1">-</button>
+                <span>${qty}</span>
+                <button type="button" data-qty="${id}" data-delta="1">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const upsellItems = PRODUCTS.filter(p => p.id !== product.id).slice(0, 3);
+        document.getElementById('drawer-items').innerHTML += `
+          <div class="cart-upsells">
+            <div class="cart-upsells-head">Frequently bought together</div>
+            <div class="cart-upsell-track">
+              ${upsellItems.map(item => `
+                <article class="cart-upsell-card">
+                  <img src="${item.image}" alt="${item.name}" />
+                  <div>
+                    <strong>${item.name}</strong>
+                    <span>$${item.price.toFixed(2)}</span>
+                  </div>
+                  <button type="button" data-upsell="${item.id}">Add</button>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('cart-count').textContent = count;
+      document.getElementById('cart-total').textContent = '$' + total.toFixed(2);
+      document.getElementById('cart-drawer-title').textContent = `Your Cart (${count})`;
+      document.getElementById('cart-grand-total').textContent = '$' + total.toFixed(2);
+      const meter = document.getElementById('cart-gift-fill');
+      const giftStatus = document.getElementById('cart-gift-status');
+      if (total >= 200) {
+        meter.style.width = '100%';
+        giftStatus.textContent = 'Free 2-Day Shipping included';
+      } else if (total >= 100) {
+        meter.style.width = '50%';
+        giftStatus.textContent = 'Free 2-Day Shipping unlocked at $200';
+      } else {
+        meter.style.width = Math.min((total / 200) * 100, 50) + '%';
+        giftStatus.textContent = `Add $${(100 - total).toFixed(2)} more for free shipping`;
+      }
+    }
+
+    function openCart() {
+      document.getElementById('coa-modal').classList.remove('open');
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('overlay').classList.add('open');
+    }
+
+    function closeAll() {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('coa-modal').classList.remove('open');
+      document.getElementById('overlay').classList.remove('open');
+    }
+
+    function openCoa() {
+      document.getElementById('coa-title').textContent = product.name + ' - COA';
+      document.getElementById('coa-name').textContent = product.name;
+      document.getElementById('coa-size').textContent = product.subtitle;
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('coa-modal').classList.add('open');
+      document.getElementById('overlay').classList.add('open');
+    }
+
+    document.getElementById('mg-pills').addEventListener('click', (e) => {
+      const pill = e.target.closest('[data-mg]');
+      if (!pill) return;
+      selectedMgIndex = parseInt(pill.getAttribute('data-mg'), 10);
+      renderMgPills();
+      updateProductImage();
+      renderBundles();
+      renderMainPrice();
+    });
+
+    document.getElementById('bundle-grid').addEventListener('click', (e) => {
+      const card = e.target.closest('[data-bundle]');
+      if (!card) return;
+      selectedBundleIndex = parseInt(card.getAttribute('data-bundle'), 10);
+      renderBundles();
+      renderMainPrice();
+    });
+
+    document.getElementById('step-minus').addEventListener('click', () => {
+      stepperQty = Math.max(1, stepperQty - 1);
+      renderMainPrice();
+    });
+
+    document.getElementById('step-plus').addEventListener('click', () => {
+      stepperQty += 1;
+      renderMainPrice();
+    });
+
+    document.getElementById('clear-mg').addEventListener('click', () => {
+      selectedMgIndex = 0;
+      selectedBundleIndex = 0;
+      stepperQty = 1;
+      renderMgPills();
+      updateProductImage();
+      renderBundles();
+      renderMainPrice();
+    });
+
+    document.getElementById('pdp-add-btn').addEventListener('click', () => {
+      const b = BUNDLES[selectedBundleIndex];
+      const quantity = b.vials * stepperQty;
+      const mg = product.mgOptions[selectedMgIndex].label;
+      const cartKey = `${product.id}::${mg}`;
+      cart[cartKey] = (cart[cartKey] || 0) + quantity;
+      localStorage.setItem('embolden_cart', JSON.stringify(cart));
+      renderCart();
+      openCart();
+    });
+
+    document.getElementById('pdp-coa-btn').addEventListener('click', openCoa);
+    document.getElementById('open-coa-from-card').addEventListener('click', openCoa);
+    document.getElementById('open-cart').addEventListener('click', openCart);
+    document.getElementById('clear-cart').addEventListener('click', () => {
+      Object.keys(cart).forEach(id => delete cart[id]);
+      localStorage.setItem('embolden_cart', JSON.stringify(cart));
+      renderCart();
+    });
+    document.getElementById('cart-coupon-toggle').addEventListener('click', () => {
+      const row = document.getElementById('cart-coupon-row');
+      row.hidden = !row.hidden;
+    });
+    document.getElementById('cart-coupon-apply').addEventListener('click', () => {
+      const input = document.getElementById('cart-coupon-input');
+      if (input.value.trim()) alert('Promo code applied: ' + input.value.trim());
+    });
+    document.getElementById('close-cart').addEventListener('click', closeAll);
+    document.getElementById('close-coa').addEventListener('click', closeAll);
+    document.getElementById('overlay').addEventListener('click', closeAll);
+
+    document.getElementById('drawer-items').addEventListener('click', (e) => {
+      const upsellBtn = e.target.closest('[data-upsell]');
+      if (upsellBtn) {
+        const id = upsellBtn.getAttribute('data-upsell');
+        const item = PRODUCTS.find(p => p.id === id);
+        if (item) {
+          const mg = item.mgOptions[0].label;
+          const cartKey = `${id}::${mg}`;
+          cart[cartKey] = (cart[cartKey] || 0) + 1;
+          localStorage.setItem('embolden_cart', JSON.stringify(cart));
+          renderCart();
+        }
+        return;
+      }
+
+      const qtyBtn = e.target.closest('[data-qty]');
+      if (!qtyBtn) return;
+      const id = qtyBtn.getAttribute('data-qty');
+      const delta = parseInt(qtyBtn.getAttribute('data-delta'), 10);
+      cart[id] = Math.max((cart[id] || 0) + delta, 0);
+      localStorage.setItem('embolden_cart', JSON.stringify(cart));
+      renderCart();
+    });
+
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      const count = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+      if (!count) return alert('Your cart is empty.');
+      alert('Checkout integration ready - connect your payment processor here.');
+    });
+
+    document.getElementById('club-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('club-msg').textContent = 'Thanks! Your 10% offer is ready.';
+      e.target.reset();
+    });
+
+    renderMgPills();
+    renderBundles();
+    renderMainPrice();
+    renderRelated();
+    renderCart();
+  </script>
+</body>
+</html>

@@ -1,1035 +1,852 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EmboldenLabs — Research Grade Peptides & Compounds</title>
-
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <title>EmboldenLabs — Research Grade Peptides</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              blue: '#1A66DB',
-              blueHover: '#1554B8',
-              navy: '#0F172A',
-              red: '#DC3545',
-              green: '#10B981',
-            },
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    /* Hide scrollbar for clean horizontal carousel */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    /* Subtle studio backdrop gradient for product cards */
-    .studio-bg {
-      background: linear-gradient(180deg, #E2E4E9 0%, #D4D6DC 62%, #E8E9ED 100%);
-    }
-    .studio-bg-promo {
-      background: linear-gradient(180deg, #D9D6E2 0%, #CFCBD8 62%, #E7E4EE 100%);
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap"
+    rel="stylesheet" />
+  <script src="js/age-gate.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="bg-white text-[#111111] font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+<body>
 
-  <!-- ===================================================================== -->
-  <!-- 1. TOP SLIM DISCLAIMER BAR                                            -->
-  <!-- ===================================================================== -->
-  <div class="bg-[#0F172A] text-white text-[11px] sm:text-xs font-medium tracking-wide text-center py-2 px-4">
-    FOR LABORATORY RESEARCH USE ONLY — NOT FOR HUMAN CONSUMPTION — ALL COMPOUNDS SOLD STRICTLY FOR IN-VITRO / RESEARCH PURPOSES
+  <div class="disclaimer-bar">
+    FOR LABORATORY RESEARCH USE ONLY — NOT FOR HUMAN CONSUMPTION — ALL COMPOUNDS SOLD STRICTLY FOR IN-VITRO RESEARCH
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 2. STICKY WHITE HEADER / NAVIGATION BAR                               -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200">
-    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
-
-      <!-- Left: EmboldenLabs Logo -->
-      <a href="#" class="flex items-center gap-2.5 shrink-0 group" aria-label="EmboldenLabs Home">
-        <!-- Custom Inline SVG Icon: Flexing Bicep + EL Mark in Royal Blue -->
-        <svg class="w-10 h-10 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="48" height="48" rx="12" fill="#EFF6FF"/>
-          <path d="M9 17H21V20.5H13V23H19.5V26.3H13V29.2H21.2V32.8H9V17Z" fill="#1A66DB"/>
-          <path d="M23.5 17H27.3V29.2H36V32.8H23.5V17Z" fill="#1A66DB"/>
-          <!-- Flexed Bicep Accent -->
-          <path d="M31.5 14.5C33.2 12.2 36.8 12.5 38.2 15C39.3 17 38.8 19.6 37 21.1C35.8 22.1 34 22.6 31.8 22.6H29.5" stroke="#1A66DB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M32.2 17.8C33.4 16.9 35.1 17 36 18.1" stroke="#1A66DB" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <div class="flex flex-col leading-[0.95] font-display font-extrabold tracking-tight text-[#1A66DB]">
-          <span class="text-[17px]">EMBOLDEN</span>
-          <span class="text-[17px]">LABS</span>
-        </div>
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img class="brand-mark" src="img/LOGO.png" alt="EmboldenLabs logo" />
+        <div class="brand-text">EMBOLDEN<span>LABS</span></div>
       </a>
 
-      <!-- Center: Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-7 text-[12.5px] font-bold tracking-wider text-[#111111]">
-        <a href="#catalog" class="hover:text-[#1A66DB] transition-colors">PRODUCTS</a>
-        <a href="#catalog" class="flex items-center gap-1.5 hover:text-[#1A66DB] transition-colors">
-          <span>RESEARCH BUILDER</span>
-          <span class="bg-[#1A66DB] text-white text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-full leading-none">NEW</span>
-        </a>
-        <a href="#standards" class="flex items-center gap-1.5 hover:text-[#1A66DB] transition-colors">
-          <span>BULK ORDERS</span>
-          <span class="bg-[#1A66DB] text-white text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-full leading-none">NEW</span>
-        </a>
-        <button type="button" onclick="openCoaModal('General Batch Verification', 'EL-2026-ALL')" class="hover:text-[#1A66DB] transition-colors uppercase">COAS</button>
-        <a href="#footer" class="hover:text-[#1A66DB] transition-colors">CONTACT</a>
-
-        <!-- MORE Dropdown -->
-        <div class="relative group">
-          <button type="button" class="flex items-center gap-1 hover:text-[#1A66DB] transition-colors py-2">
-            <span>MORE</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="absolute left-0 top-full w-48 bg-white border border-gray-200 rounded-xl shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150">
-            <a href="#standards" class="block px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50 hover:text-[#1A66DB]">Testing Standards</a>
-            <a href="#disclosure" class="block px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50 hover:text-[#1A66DB]">Research Use Policy</a>
-            <a href="#footer" class="block px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50 hover:text-[#1A66DB]">Shipping & Cold-Chain</a>
-          </div>
-        </div>
+      <nav class="nav-links">
+        <a href="#catalog">Products</a>
+        <a href="coa.html">COAs</a>
+        <a href="#faq">FAQ</a>
+        <a href="#about">About</a>
+        <a href="contact.html">Contact</a>
       </nav>
 
-      <!-- Right: Utility Icons -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Search Toggle -->
-        <button id="search-toggle-btn" type="button" class="p-2.5 rounded-full hover:bg-gray-100 transition-colors text-[#111111]" aria-label="Search products">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+      <div class="nav-actions">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-        </button>
+          <input type="text" id="search-input" placeholder="Search compounds..." />
+        </div>
 
-        <!-- Account Icon -->
-        <button type="button" onclick="showToast('Researcher Portal login is coming soon.')" class="p-2.5 rounded-full hover:bg-gray-100 transition-colors text-[#111111]" aria-label="Account">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/>
+        <button class="icon-btn" id="open-cart" type="button" aria-label="Open Cart">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
           </svg>
-        </button>
-
-        <!-- Shopping Bag with Counter Badge -->
-        <button id="open-cart-btn" type="button" class="relative p-2.5 rounded-full hover:bg-gray-100 transition-colors text-[#111111]" aria-label="Open shopping cart">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4H6zM3 6h18M16 10a4 4 0 01-8 0"/>
-          </svg>
-          <span id="header-cart-count" class="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 bg-[#0F172A] text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
-        </button>
-
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-full hover:bg-gray-100 text-[#111111]" aria-label="Menu">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
+          <span class="cart-badge" id="cart-count">0</span>
         </button>
       </div>
-    </div>
-
-    <!-- Collapsible Live Search Bar -->
-    <div id="search-bar-container" class="hidden border-t border-gray-200 bg-gray-50/90 px-4 sm:px-6 lg:px-8 py-3">
-      <div class="max-w-[720px] mx-auto flex items-center gap-3 bg-white border border-gray-300 rounded-full px-4 py-2 focus-within:border-[#1A66DB] focus-within:ring-2 focus-within:ring-blue-100">
-        <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
-        </svg>
-        <input id="live-search-input" type="text" placeholder="Search compounds (e.g., GHK-Cu, EL3, Tesamorelin, MOTS-C)..." class="w-full text-sm bg-transparent outline-none text-[#111111] placeholder:text-gray-400" />
-        <button id="clear-search-btn" type="button" class="text-xs font-semibold text-gray-500 hover:text-gray-800 hidden">Clear</button>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-nav" class="hidden lg:hidden border-t border-gray-200 bg-white px-6 py-4 space-y-3 text-sm font-bold">
-      <a href="#catalog" class="block py-1 hover:text-[#1A66DB]">PRODUCTS</a>
-      <a href="#catalog" class="flex items-center gap-2 py-1 hover:text-[#1A66DB]">RESEARCH BUILDER <span class="bg-[#1A66DB] text-white text-[10px] px-2 py-0.5 rounded-full">NEW</span></a>
-      <a href="#standards" class="flex items-center gap-2 py-1 hover:text-[#1A66DB]">BULK ORDERS <span class="bg-[#1A66DB] text-white text-[10px] px-2 py-0.5 rounded-full">NEW</span></a>
-      <button type="button" onclick="openCoaModal('General Batch Verification', 'EL-2026-ALL')" class="block py-1 hover:text-[#1A66DB]">COAS</button>
-      <a href="#footer" class="block py-1 hover:text-[#1A66DB]">CONTACT</a>
     </div>
   </header>
+  <!-- Blue Shipping & Sale Bar -->
+  <div class="promo-top-bar">
+    <div class="wrap promo-top-inner">
+      <div class="promo-top-line1">🚚 Free Shipping automatically on your first order!</div>
+      <div class="promo-top-line2">
+        <span>Research-grade compounds from EmboldenLabs</span>
+        <a href="#catalog" class="promo-top-btn">Shop Compounds →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Holiday Sale Hero Banner -->
+  <section class="hero-banner">
+    <div class="wrap hero-banner-grid">
+      <div class="hero-left">
+        <div class="hero-eyebrow-pill">BATCH-SPECIFIC QUALITY · COAs IN PROGRESS</div>
+        <h1 class="hero-heading">
+          Premium Research Peptides.<br />
+          <span class="blue-text">Research You Can Trust.</span>
+        </h1>
+        <p class="hero-copy">
+          We are currently completing independent third-party Certificates of Analysis.
+          Batch verification is underway, and <strong>COAs are being added to product pages as testing clears.</strong>
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#catalog" class="hero-btn-blue">Shop Compounds →</a>
+          <button type="button" class="hero-btn-gold" id="reveal-gift-btn">View COA Status</button>
+        </div>
+        <div class="gift-reveal-msg" id="gift-reveal-msg"></div>
+
+        <div class="hero-trust-row">
+          <div class="ht-item">
+            <strong>Money-back guarantee</strong>
+            <span>30-DAY QUALITY GUARANTEE</span>
+          </div>
+          <div class="ht-item">
+            <strong>3X</strong>
+            <span>TESTED EVERY BATCH AT 99%+ PURITY</span>
+          </div>
+          <div class="ht-item">
+            <strong>USA MADE</strong>
+            <span>PACKED &amp; SHIPPED FROM THE USA</span>
+          </div>
+          <div class="ht-item">
+            <strong>Fast, discreet shipping</strong>
+            <span>ORDER BY 1PM PT, SHIPS TODAY</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="vial-stage">
+          <!-- Featured Vials -->
+        <a class="stage-vial v-left" href="product.html?id=el3" aria-label="View EL3">
+        <img src="img/EL3transparent.png" alt="EL3 Research Peptide" />
+        </a>
+
+        <a class="stage-vial v-center" href="product.html?id=ghk-cu" aria-label="View GHK-Cu">
+        <img src="img/GHKCutransparent.png" alt="GHK-Cu Research Peptide" />
+        </a>
+
+        <a class="stage-vial v-right" href="product.html?id=mots-c" aria-label="View MOTS-C">
+        <img src="img/MOTSCtransparent.png" alt="MOTS-C Research Peptide" />
+        </a>
+
+        <a class="stage-vial v-left-outer" href="product.html?id=tesamorelin" aria-label="View Tesamorelin">
+        <img src="img/Tesamorelintransparent.png" alt="Tesamorelin Research Peptide" />
+        </a>
+
+        <a class="stage-vial v-right-outer" href="product.html?id=wolverine" aria-label="View Wolverine">
+        <img src="img/Wolverinetransparent.png" alt="Wolverine Research Peptide" />
+        </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <main>
-    <!-- =================================================================== -->
-    <!-- 3. BESTSELLERS / FEATURED COMPOUNDS SECTION                         -->
-    <!-- =================================================================== -->
-    <section class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14">
-      <!-- Section Header -->
-      <div class="flex items-end justify-between gap-4 mb-6">
-        <div>
-          <p class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#1A66DB] mb-1">BESTSELLERS</p>
-          <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111111]">Featured Compounds</h1>
-        </div>
-        <!-- Carousel Scroll Buttons -->
-        <div class="flex items-center gap-2">
-          <button id="carousel-prev" type="button" class="w-9 h-9 rounded-full border border-gray-200 bg-white flex items-center justify-center text-gray-500 hover:text-[#111111] hover:border-gray-400 transition-colors" aria-label="Scroll left">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-          </button>
-          <button id="carousel-next" type="button" class="w-9 h-9 rounded-full border border-gray-200 bg-white flex items-center justify-center text-gray-800 hover:text-[#111111] hover:border-gray-400 transition-colors" aria-label="Scroll right">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- 5-Column Responsive Product Row -->
-      <div id="featured-grid" class="flex lg:grid lg:grid-cols-5 gap-4 overflow-x-auto lg:overflow-visible no-scrollbar pb-2 snap-x snap-mandatory">
-        <!-- Rendered dynamically by JavaScript -->
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 4. FULL RESEARCH CATALOG SECTION                                    -->
-    <!-- =================================================================== -->
-    <section id="catalog" class="border-t border-gray-100 bg-[#FAFAFB] py-16">
-      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Catalog Header & Filter Pills -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+    <!-- Featured Compounds (5 Vials) -->
+    <section class="catalog-section" id="catalog">
+      <div class="wrap">
+        <div class="section-header">
           <div>
-            <p class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#1A66DB] mb-1">FULL LINEUP</p>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111111]">Research Catalog</h2>
-          </div>
-
-          <!-- Category Filter Pills -->
-          <div id="category-filters" class="flex flex-wrap items-center gap-2">
-            <button type="button" data-category="all" class="filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all bg-[#111111] text-white">All</button>
-            <button type="button" data-category="peptides" class="filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all bg-white text-gray-700 border border-gray-200 hover:border-gray-400">Peptides</button>
-            <button type="button" data-category="blends" class="filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all bg-white text-gray-700 border border-gray-200 hover:border-gray-400">Blends</button>
-            <button type="button" data-category="supplies" class="filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all bg-white text-gray-700 border border-gray-200 hover:border-gray-400">Supplies</button>
+            <div class="eyebrow">Bestsellers</div>
+            <h1 class="section-title">Featured Compounds</h1>
           </div>
         </div>
 
-        <!-- Catalog Product Grid -->
-        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-          <!-- Rendered dynamically by JavaScript -->
+        <div class="product-grid" id="product-grid"></div>
+        <div class="empty-search" id="empty-search">No matching compounds found.</div>
+      </div>
+    </section>
+
+    <!-- Quality You Can Verify + Interactive 5-Tab Bar -->
+    <section class="quality-section" id="quality">
+      <div class="wrap">
+        <div class="quality-grid">
+          <div class="quality-left">
+            <h2 class="quality-title">Quality you can verify, not just trust</h2>
+            <p class="quality-desc">
+              Every batch is independently analysed by accredited third-party laboratories. We don't ask you to take our word for it — we give you the proof.
+            </p>
+
+            <div class="quality-stats">
+              <div class="q-stat">
+                <strong>99%+</strong>
+                <span>Identity<br />purity</span>
+              </div>
+              <div class="q-stat">
+                <strong>100%</strong>
+                <span>Batches<br />tested</span>
+              </div>
+              <div class="q-stat">
+                <strong>24h</strong>
+                <span>Dispatch<br />window</span>
+              </div>
+            </div>
+
+            <a href="#catalog" class="shop-here-btn">Shop Here →</a>
+          </div>
+
+          <div class="quality-showcase">
+            <div class="qs-badge">
+              <span class="qs-check">✓</span>
+              <div>
+                <strong>99%+ Purity</strong>
+                <span>Verified by HPLC</span>
+              </div>
+            </div>
+
+            <div class="qs-vial-wrap">
+              <img src="img/GHKCutransparent.png" alt="EmboldenLabs GHK-Cu verified vial" />
+            </div>
+
+            <button type="button" class="qs-proof-bar" id="open-proof-modal">
+              <div class="qs-proof-left">
+                <span class="qs-doc-icon">📄</span>
+                <div>
+                  <strong>See the Proof</strong>
+                  <span>View our quality procedures</span>
+                </div>
+              </div>
+              <span class="qs-arrow">›</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Empty Search State -->
-        <div id="catalog-empty" class="hidden text-center py-16 bg-white rounded-2xl border border-gray-200">
-          <p class="text-base font-bold text-[#111111]">No matching compounds found.</p>
-          <p class="text-sm text-gray-500 mt-1">Try adjusting your search or selecting another category.</p>
+        <!-- Interactive Quality Tabs -->
+        <div class="q-tabs-wrap">
+          <div class="q-tabs" role="tablist">
+            <button type="button" class="q-tab active" data-tab="potency">Potency</button>
+            <button type="button" class="q-tab" data-tab="purity">Purity</button>
+            <button type="button" class="q-tab" data-tab="stability">Stability</button>
+            <button type="button" class="q-tab" data-tab="safety">Safety</button>
+            <button type="button" class="q-tab" data-tab="consistency">Consistency</button>
+          </div>
+
+          <div class="q-tab-panel" id="q-tab-panel">
+            <div class="q-panel-head">
+              <h3 id="q-panel-title">Verified Potency</h3>
+              <span class="q-method-pill" id="q-panel-pill">🔬 HPLC Analysis</span>
+            </div>
+            <p class="q-panel-desc" id="q-panel-desc">
+              Every vial is tested to confirm it contains exactly what the label says — down to the microgram.
+            </p>
+            <div class="q-callout" id="q-panel-callout">
+              <strong>Why it matters:</strong> no guessing games. You get the exact concentration you paid for, every single time.
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 5. STANDARDS & QUALITY SECTION ("Built To A Higher Standard")       -->
-    <!-- =================================================================== -->
-    <section id="standards" class="bg-white py-20 border-t border-gray-100">
-      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-xl mb-12">
-          <p class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#1A66DB] mb-1">QUALITY ASSURANCE</p>
-          <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111111]">Built To A Higher Standard</h2>
-          <p class="text-sm text-gray-500 mt-2 leading-relaxed">Every EmboldenLabs lot is handled with strict analytical protocols, transparent batch documentation, and cold-chain fulfillment.</p>
+    <!-- Who We Are / About Section -->
+    <section class="about-section" id="about">
+      <div class="wrap about-inner">
+        <div class="eyebrow">WHO WE ARE</div>
+        <h2 class="about-title">About EmboldenLabs</h2>
+        <p class="about-desc">
+          EmboldenLabs supplies high-purity research compounds to scientists and laboratories. We exist to remove the guesswork from sourcing — transparent testing, honest documentation, and fast fulfilment on every order.
+        </p>
+
+        <div class="about-cards">
+          <div class="about-card">
+            <h3>Transparent testing</h3>
+            <p>Every lot is verified by an accredited third-party lab before it leaves our facility.</p>
+          </div>
+          <div class="about-card">
+            <h3>Honest documentation</h3>
+            <p>A batch-specific Certificate of Analysis is tied to each order — no batch numbers to chase.</p>
+          </div>
+          <div class="about-card">
+            <h3>Fast fulfilment</h3>
+            <p>Orders placed before 1PM PST are packed in cold-chain insulation and dispatched the same business day.</p>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="p-6 rounded-2xl bg-[#FAFAFB] border border-gray-200/80">
-            <span class="font-display text-3xl font-extrabold text-[#1A66DB]">01</span>
-            <h3 class="font-display text-base font-bold text-[#111111] mt-3 mb-2">Independent HPLC Testing</h3>
-            <p class="text-sm text-gray-500 leading-relaxed">Batches are submitted to independent third-party U.S. laboratories for HPLC purity verification. Current lot COAs are in progress.</p>
+        <a href="#faq" class="about-btn">Learn More About Us</a>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section class="faq-section" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="faq-head">
+          <h2>Frequently Asked Questions</h2>
+          <p>Everything you need to know before you order.</p>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Are these products for human use?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>No. All EmboldenLabs products are sold strictly for in-vitro laboratory and academic research purposes only. They are not intended for human or veterinary consumption.</p>
+            </div>
           </div>
-          <div class="p-6 rounded-2xl bg-[#FAFAFB] border border-gray-200/80">
-            <span class="font-display text-3xl font-extrabold text-[#1A66DB]">02</span>
-            <h3 class="font-display text-base font-bold text-[#111111] mt-3 mb-2">24-Hr Cold-Chain Logistics</h3>
-            <p class="text-sm text-gray-500 leading-relaxed">Orders ship rapidly in insulated packaging with thermal gel packs to protect lyophilized peptide stability from dock to lab.</p>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Do you include a Certificate of Analysis?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Yes. Every batch undergoes independent third-party HPLC and mass-spec verification, and batch COAs are published directly on each product listing as testing clears.</p>
+            </div>
           </div>
-          <div class="p-6 rounded-2xl bg-[#FAFAFB] border border-gray-200/80">
-            <span class="font-display text-3xl font-extrabold text-[#1A66DB]">03</span>
-            <h3 class="font-display text-base font-bold text-[#111111] mt-3 mb-2">Batch-Specific COAs</h3>
-            <p class="text-sm text-gray-500 leading-relaxed">Each SKU is tracked by lot number so researchers can inspect analytical reports directly from every product card.</p>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>How are your compounds tested?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Compounds are analyzed via High-Performance Liquid Chromatography (HPLC) and Mass Spectrometry (MS) by accredited independent laboratories to verify identity and 99%+ purity.</p>
+            </div>
           </div>
-          <div class="p-6 rounded-2xl bg-[#FAFAFB] border border-gray-200/80">
-            <span class="font-display text-3xl font-extrabold text-[#1A66DB]">04</span>
-            <h3 class="font-display text-base font-bold text-[#111111] mt-3 mb-2">Research-Only Compliance</h3>
-            <p class="text-sm text-gray-500 leading-relaxed">We supply compounds exclusively for qualified in-vitro and laboratory research applications with strict compliance verification.</p>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>How fast do you ship?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Orders placed before 1:00 PM PT (4:00 PM ET) ship the same or next business day via temperature-controlled cold-chain packaging.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>What payment methods do you accept?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>We accept major credit and debit cards (Visa, Mastercard, American Express, Discover) through encrypted checkout.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Do you ship internationally?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>We currently prioritize fast domestic U.S. shipping to maintain cold-chain integrity. Institutional international inquiries can contact our compliance team directly.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>What is your shipping protection?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Every order includes complimentary shipment protection. If your package is lost, stolen, or damaged in transit, we replace it promptly.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Can I track my order?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Yes. As soon as your label is created and scanned at dispatch, you will receive an email with live carrier tracking.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 10% OFF Dual-Vial Promo Banner -->
+    <section class="promo-section" id="promo">
+      <div class="wrap">
+        <div class="promo-stage">
+          <img src="img/EL3transparent.png" alt="EL3 vial" class="promo-vial left" />
+          <img src="img/MOTSCtransparent.png" alt="MOTS-C vial" class="promo-vial right" />
+
+          <div class="promo-card">
+            <div class="promo-content">
+              <h2>Get <span class="promo-highlight">10% OFF</span> your first<br />order</h2>
+              <p class="promo-sub">Enter your email and phone number to unlock your code.</p>
+
+              <form class="promo-form" id="promo-form">
+                <input type="email" id="promo-email" placeholder="Email address" required />
+                <input type="tel" id="promo-phone" placeholder="Phone number" required />
+                <label class="promo-consent">
+                  <input type="checkbox" required />
+                  <span>By checking this box, you agree to receive recurring text messages from EmboldenLabs at the number provided. Consent is not a condition of purchase. Message and data rates may apply. Message frequency varies. Reply STOP to unsubscribe or HELP for help. SMS Disclosure: We will not sell or share your phone number or SMS opt-in data with third parties or affiliates for marketing purposes.</span>
+                </label>
+                <button type="submit" class="promo-submit">Get My Code</button>
+              </form>
+              <div class="promo-msg" id="promo-msg"></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 6. RESEARCH USE DISCLOSURE BOX                                      -->
-    <!-- =================================================================== -->
-    <section id="disclosure" class="bg-[#FAFAFB] py-12 border-t border-gray-200">
-      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 text-xs sm:text-[13px] text-gray-600 leading-relaxed">
-          <strong class="text-[#111111] font-bold">Research Use Disclosure:</strong> All products offered by <strong class="text-[#111111]">EmboldenLabs LLC</strong> are sold strictly for laboratory research purposes. These products are <strong class="text-[#111111]">not drugs, dietary supplements, cosmetics, or food</strong>, and are not intended for human or animal consumption, diagnostic use, or clinical application of any kind. Handling should be restricted to qualified professionals in a controlled laboratory environment. By purchasing, the buyer confirms they are acquiring these compounds for legitimate research purposes and will not introduce them into the body of a human or animal.
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- 7. CLEAN LIGHT-MODE FOOTER                                            -->
-  <!-- ===================================================================== -->
-  <footer id="footer" class="bg-white border-t border-gray-200 pt-14 pb-24">
-    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-gray-200">
-        <!-- Brand Column -->
-        <div>
-          <div class="flex items-center gap-2.5 mb-3">
-            <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
-              <rect width="48" height="48" rx="10" fill="#EFF6FF"/>
-              <path d="M9 17H21V20.5H13V23H19.5V26.3H13V29.2H21.2V32.8H9V17Z" fill="#1A66DB"/>
-              <path d="M23.5 17H27.3V29.2H36V32.8H23.5V17Z" fill="#1A66DB"/>
-              <path d="M31.5 14.5C33.2 12.2 36.8 12.5 38.2 15C39.3 17 38.8 19.6 37 21.1C35.8 22.1 34 22.6 31.8 22.6H29.5" stroke="#1A66DB" stroke-width="2.4" stroke-linecap="round"/>
-            </svg>
-            <span class="font-display font-extrabold text-[#1A66DB] tracking-tight">EMBOLDEN LABS</span>
-          </div>
-          <p class="text-xs text-gray-500 leading-relaxed">High-purity lyophilized research compounds and laboratory supplies, cold-chain shipped across the United States.</p>
+  <!-- Dark Footer + FDA Disclaimer -->
+  <footer class="dark-footer" id="legal">
+    <div class="wrap">
+      <div class="df-top">
+        <div class="df-brand-col">
+          <a href="index.html" class="brand dark-brand">
+            <img class="brand-mark" src="img/LOGO.png" alt="EmboldenLabs logo" />
+            <div class="brand-text">EMBOLDEN<span>LABS</span></div>
+          </a>
+          <p>
+            EmboldenLabs is a trusted supplier of research-use-only compounds, built around one simple principle: top-tier quality at competitive prices. Each compound is purity-tested to ensure unwavering consistency and the highest research-grade standards.
+          </p>
         </div>
 
-        <!-- Catalog Links -->
-        <div>
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#111111] mb-4">Catalog</h4>
-          <ul class="space-y-2.5 text-sm text-gray-500">
-            <li><a href="#catalog" class="hover:text-[#1A66DB] transition-colors">All Compounds</a></li>
-            <li><button type="button" onclick="openCoaModal('General Batch Verification', 'EL-2026-ALL')" class="hover:text-[#1A66DB] transition-colors">Certificates of Analysis</button></li>
-            <li><a href="#standards" class="hover:text-[#1A66DB] transition-colors">Bulk / Institutional Orders</a></li>
-          </ul>
+        <div class="df-col">
+          <h5>POPULAR</h5>
+          <a href="#catalog">Shop</a>
+          <a href="#quality">COAs</a>
         </div>
 
-        <!-- Company Links -->
-        <div>
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#111111] mb-4">Company</h4>
-          <ul class="space-y-2.5 text-sm text-gray-500">
-            <li><a href="#standards" class="hover:text-[#1A66DB] transition-colors">About EmboldenLabs</a></li>
-            <li><a href="#standards" class="hover:text-[#1A66DB] transition-colors">Lab Partners</a></li>
-            <li><a href="mailto:support@emboldenlabs.com" class="hover:text-[#1A66DB] transition-colors">Contact Support</a></li>
-          </ul>
+        <div class="df-col">
+          <h5>USEFUL LINKS</h5>
+          <a href="#about">About Us</a>
+          <a href="track.html">Track Your Order</a>
+          <a href="#faq">FAQ</a>
         </div>
 
-        <!-- Compliance Links -->
-        <div>
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#111111] mb-4">Compliance</h4>
-          <ul class="space-y-2.5 text-sm text-gray-500">
-            <li><a href="#disclosure" class="hover:text-[#1A66DB] transition-colors">Research Use Policy</a></li>
-            <li><a href="#standards" class="hover:text-[#1A66DB] transition-colors">Shipping & Cold-Chain</a></li>
-            <li><a href="#disclosure" class="hover:text-[#1A66DB] transition-colors">Terms of Sale</a></li>
-          </ul>
+        <div class="df-col">
+          <h5>CONNECT</h5>
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="refunds.html">Refunds &amp; Returns Policy</a>
+          <a href="shipping.html">Shipping Policy</a>
+          <a href="ruo.html">RUO Agreement</a>
         </div>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+      <div class="fda-box">
+        <div class="fda-label">FDA Disclaimer</div>
+        <div class="fda-text">
+          <p>
+            Statements made regarding our products have <strong>not been evaluated by the U.S. Food and Drug Administration</strong>. These products are <strong>not intended to diagnose, treat, cure, or prevent any disease</strong>. Product information on this website is provided for laboratory research purposes only. All products are sold strictly for laboratory research by qualified professionals and are <strong>not for human, veterinary, or food use in any form</strong>.
+          </p>
+          <a href="#faq" class="fda-link">Read the full disclaimer</a>
+        </div>
+        <div class="fda-text">
+          <p>
+            Information on this website is not a substitute for, or alternative to, advice from a qualified health care professional. EmboldenLabs LLC is a chemical supplier, not a compounding pharmacy or outsourcing facility as defined under sections 503A and 503B of the Federal Food, Drug, and Cosmetic Act.
+          </p>
+        </div>
+      </div>
+
+      <div class="df-bottom">
         <span>© 2026 EmboldenLabs LLC — FOR RESEARCH USE ONLY.</span>
-        <span class="font-medium">NOT FOR HUMAN OR ANIMAL CONSUMPTION</span>
+        <span>NOT FOR HUMAN OR ANIMAL CONSUMPTION</span>
       </div>
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- 8. FLOATING ELEMENTS (SHOP NOW PILL + REWARDS GIFT ICON)              -->
-  <!-- ===================================================================== -->
-  <a href="#catalog" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-30 bg-[#1A66DB] hover:bg-[#1554B8] text-white text-xs font-extrabold tracking-wider uppercase px-6 py-3 rounded-full shadow-lg shadow-blue-600/30 flex items-center gap-2 transition-all hover:-translate-y-0.5">
-    <span>SHOP NOW</span>
-    <span aria-hidden="true">→</span>
-  </a>
+  <!-- Floating Shop Now Pill -->
+  <a href="#catalog" class="floating-shop">SHOP NOW →</a>
 
-  <button type="button" onclick="showToast('EmboldenLabs Rewards: Earn 5% back on research orders!')" class="fixed bottom-5 right-5 z-30 w-12 h-12 rounded-full bg-[#111111] hover:bg-gray-800 text-white shadow-lg flex items-center justify-center transition-transform hover:scale-105" aria-label="Rewards">
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M20 12v10H4V12M2 7h20v5H2V7zm10 15V7m0 0H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zm0 0h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/>
-    </svg>
-  </button>
-
-  <!-- ===================================================================== -->
-  <!-- 9. SLIDE-OUT CART DRAWER (CLEAN WHITE THEME)                          -->
-  <!-- ===================================================================== -->
-  <div id="cart-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-[2px] z-50 opacity-0 pointer-events-none transition-opacity duration-200"></div>
-  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-[410px] bg-white z-50 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="px-6 py-5 border-b border-gray-200 flex items-center justify-between">
-      <h2 class="font-display text-lg font-extrabold text-[#111111]">Your Cart</h2>
-      <button id="close-cart-btn" type="button" class="p-2 rounded-full hover:bg-gray-100 text-gray-500 hover:text-[#111111]" aria-label="Close cart">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-    </div>
-
-    <div id="cart-items-list" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
-      <!-- Populated dynamically -->
-    </div>
-
-    <div class="p-6 border-t border-gray-200 bg-gray-50">
-      <div class="flex items-center justify-between mb-4">
-        <span class="text-sm font-semibold text-gray-600">Subtotal</span>
-        <span id="cart-subtotal" class="font-display text-xl font-extrabold text-[#111111]">$0.00</span>
+  <!-- Cart Drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <h3 id="cart-drawer-title">Your Cart (0)</h3>
+      <div class="drawer-head-actions">
+        <button class="cart-clear-btn" id="clear-cart" type="button">Clear</button>
+        <button class="close-btn" id="close-cart" type="button">×</button>
       </div>
-      <label class="flex items-start gap-2.5 text-[11px] text-gray-600 mb-4 cursor-pointer">
-        <input id="research-confirm-checkbox" type="checkbox" class="mt-0.5 rounded border-gray-300 text-[#1A66DB] focus:ring-[#1A66DB]" />
-        <span>I confirm these compounds are strictly for laboratory research use only and not for human or animal consumption.</span>
-      </label>
-      <button id="checkout-btn" type="button" class="w-full bg-[#111111] hover:bg-gray-800 text-white font-bold text-sm py-3.5 rounded-full transition-colors">
-        Proceed to Checkout
+    </div>
+    <div class="drawer-items" id="drawer-items"></div>
+    <div class="drawer-foot">
+      <button type="button" class="cart-coupon-toggle" id="cart-coupon-toggle">
+        <span>Add Promo Code</span><span aria-hidden="true">⌄</span>
       </button>
+      <div class="cart-coupon-row" id="cart-coupon-row" hidden>
+        <input type="text" id="cart-coupon-input" placeholder="Promo code" />
+        <button type="button" id="cart-coupon-apply">Apply</button>
+      </div>
+      <div class="cart-gift-meter">
+        <div class="cart-gift-head">
+          <strong>Free Shipping Meter</strong>
+          <span id="cart-gift-status">Add $100.00 more for free shipping</span>
+        </div>
+        <div class="cart-gift-track"><span id="cart-gift-fill"></span></div>
+        <div class="cart-gift-goals"><span>$100 Free Shipping</span><span>$200 2-Day Shipping</span></div>
+      </div>
+      <div class="cart-shipline">
+        <span id="cart-ship-day">Ships in 1–2 business days</span>
+        <span id="cart-arrival">Estimated arrival 3–5 business days</span>
+      </div>
+      <div class="drawer-total">
+        <span>Subtotal</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+      <div class="cart-protection-row"><span>Shipment Protection <small>Included</small></span><span>Free</span></div>
+      <div class="cart-total-row"><span>Total</span><span id="cart-grand-total">$0.00</span></div>
+      <button class="checkout-btn" id="checkout-btn" type="button">Proceed to Checkout</button>
+      <div class="drawer-note">
+        By checking out you confirm these compounds are for laboratory research use only and will not be used for human or animal consumption.
+      </div>
     </div>
   </aside>
 
-  <!-- ===================================================================== -->
-  <!-- 10. VIEW COA MODAL                                                    -->
-  <!-- ===================================================================== -->
-  <div id="coa-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 relative">
-      <button type="button" onclick="closeCoaModal()" class="absolute top-4 right-4 p-1.5 rounded-full hover:bg-gray-100 text-gray-500" aria-label="Close modal">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-
-      <div class="flex items-center gap-2 text-[#10B981] text-xs font-extrabold uppercase tracking-wider mb-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-        <span>Certificate of Analysis</span>
+  <!-- COA Modal -->
+  <div class="modal" id="coa-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-badge">THIRD-PARTY ANALYTICAL REPORT</span>
+          <h3 class="modal-title" id="coa-title">Compound COA</h3>
+        </div>
+        <button class="close-btn" id="close-coa" type="button">×</button>
       </div>
-      <h3 id="coa-compound-name" class="font-display text-2xl font-extrabold text-[#111111]">GHK-Cu</h3>
-
-      <div class="mt-5 space-y-3 bg-gray-50 rounded-xl p-4 border border-gray-200 text-sm">
-        <div class="flex justify-between">
-          <span class="text-gray-500">Batch Number</span>
-          <span id="coa-batch-id" class="font-mono font-semibold text-[#111111]">EL-2026-041</span>
-        </div>
-        <div class="flex justify-between">
-          <span class="text-gray-500">Testing Method</span>
-          <span class="font-semibold text-[#111111]">HPLC & Mass Spec</span>
-        </div>
-        <div class="flex justify-between items-center">
-          <span class="text-gray-500">Status</span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-            COA In Progress
-          </span>
-        </div>
+      <div class="coa-rows">
+        <div class="coa-row"><span>Compound</span><span id="coa-name">—</span></div>
+        <div class="coa-row"><span>Vial Size</span><span id="coa-size">—</span></div>
+        <div class="coa-row"><span>Testing Method</span><span>HPLC / MS</span></div>
+        <div class="coa-row"><span>Batch Status</span><span style="color:#1463d6;">COA IN PROGRESS</span></div>
       </div>
-
-      <p class="text-xs text-gray-500 mt-4 leading-relaxed">
-        <strong>Third-Party Lab Verification Underway:</strong> This batch is currently undergoing independent HPLC purity analysis. The full PDF chromatogram will be published here upon lab release.
+      <p class="modal-desc">
+        Independent third-party purity testing is currently underway for this lot. The full PDF Certificate of Analysis will be linked here immediately upon laboratory release.
       </p>
-
-      <button type="button" onclick="closeCoaModal()" class="mt-5 w-full bg-[#111111] hover:bg-gray-800 text-white text-sm font-bold py-2.5 rounded-full transition-colors">
-        Close
-      </button>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed top-20 right-5 z-50 bg-[#111111] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-all duration-200 translate-y-2"></div>
-
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: PRODUCT DATA, SVG VIAL GENERATOR, CART & INTERACTIVITY    -->
-  <!-- ===================================================================== -->
   <script>
-    /**
-     * PRODUCT CATALOG DATA
-     * -----------------------------------------------------------------------
-     * TIP: To replace any SVG vial illustration with your own hosted PNG/JPG
-     * image, simply set `imageUrl: "https://your-site.com/path/to/vial.png"`
-     * on any product object below!
-     */
     const PRODUCTS = [
-      // --- FEATURED 5 COMPOUNDS (Top Bestsellers Row) ---
       {
-        id: 'vial-holder',
-        name: 'Vial Holders (9 Slots)',
-        labelText: 'EMBOLDEN LABS',
-        category: 'supplies',
-        featured: true,
-        isDailyPromo: true,
-        promoTopLeft: 'DAILY COMPOUND',
-        promoBottomRight: '50% Off',
-        originalPrice: 31.95,
-        price: 15.98,
-        countdown: 'Ends in 55d 8h',
-        showCoa: false,
-        visualType: 'case',
-        imageUrl: '', // <-- Paste your hosted image URL here if desired
+        id: 'ghk-cu',
+        name: 'GHK-Cu',
+        subtitle: 'Copper Peptide · 50mg Vial',
+        oldPrice: 57.44,
+        price: 49.95,
+        discount: '13% OFF',
+        mg: '50MG',
+        image: 'img/GHKCU.jpeg',
+        vialImage: 'img/GHKCutransparent.png'
       },
       {
         id: 'el3',
         name: 'EL3',
-        labelText: 'EL3',
-        category: 'peptides',
-        featured: true,
-        discountBadge: '13% OFF',
-        originalPrice: 74.99,
+        subtitle: 'Research Grade Peptide · 10mg Vial',
+        oldPrice: 74.69,
         price: 64.95,
-        pricePrefix: 'From',
-        showCoa: true,
-        batch: 'EL-2026-103',
-        liquidColor: 'clear',
-        visualType: 'vial',
-        imageUrl: '',
-      },
-      {
-        id: 'ghk-cu',
-        name: 'GHK-Cu',
-        labelText: 'GHK-CU',
-        category: 'peptides',
-        featured: true,
-        discountBadge: '13% OFF',
-        originalPrice: 57.44,
-        price: 49.95,
-        pricePrefix: 'From',
-        showCoa: true,
-        batch: 'EL-2026-204',
-        liquidColor: 'blue',
-        visualType: 'vial',
-        imageUrl: '',
+        discount: '13% OFF',
+        mg: '10MG',
+        image: 'img/EL3.jpeg',
+        vialImage: 'img/EL3transparent.png'
       },
       {
         id: 'tesamorelin',
         name: 'Tesamorelin',
-        labelText: 'TESAMORELIN',
-        category: 'peptides',
-        featured: true,
-        discountBadge: '13% OFF',
-        originalPrice: 80.44,
+        subtitle: 'Lyophilized Peptide · 10mg Vial',
+        oldPrice: 80.44,
         price: 69.95,
-        pricePrefix: 'From',
-        showCoa: true,
-        batch: 'EL-2026-308',
-        liquidColor: 'clear',
-        visualType: 'vial',
-        imageUrl: '',
+        discount: '13% OFF',
+        mg: '10MG',
+        image: 'img/Teasmorelin.jpeg',
+        vialImage: 'img/Tesamorelintransparent.png'
       },
       {
         id: 'wolverine',
         name: 'Wolverine',
-        labelText: 'WOLVERINE',
-        category: 'blends',
-        featured: true,
-        discountBadge: '13% OFF',
-        originalPrice: 68.99,
+        subtitle: 'Research Peptide Blend · 10mg Vial',
+        oldPrice: 68.90,
         price: 59.95,
-        pricePrefix: 'From',
-        showCoa: true,
-        batch: 'EL-2026-412',
-        liquidColor: 'clear',
-        visualType: 'vial',
-        imageUrl: '',
+        discount: '13% OFF',
+        mg: '10MG',
+        image: 'img/Wolverine.jpeg',
+        vialImage: 'img/Wolverinetransparent.png'
       },
-
-      // --- ADDITIONAL RESEARCH CATALOG COMPOUNDS ---
       {
         id: 'mots-c',
         name: 'MOTS-C',
-        labelText: 'MOTS-C',
-        category: 'peptides',
-        featured: false,
-        discountBadge: '10% OFF',
-        originalPrice: 61.00,
+        subtitle: 'Mitochondrial Peptide · 10mg Vial',
+        oldPrice: 63.16,
         price: 54.95,
-        pricePrefix: 'From',
-        showCoa: true,
-        batch: 'EL-2026-501',
-        liquidColor: 'clear',
-        visualType: 'vial',
-        imageUrl: '',
-      },
-      {
-        id: 'bpc-157',
-        name: 'BPC-157 (5mg)',
-        labelText: 'BPC-157',
-        category: 'peptides',
-        featured: false,
-        discountBadge: '13% OFF',
-        originalPrice: 39.00,
-        price: 34.00,
-        pricePrefix: 'From',
-        showCoa: true,
-        batch: 'EL-2026-515',
-        liquidColor: 'clear',
-        visualType: 'vial',
-        imageUrl: '',
-      },
-      {
-        id: 'tb-500',
-        name: 'TB-500 (5mg)',
-        labelText: 'TB-500',
-        category: 'peptides',
-        featured: false,
-        discountBadge: '13% OFF',
-        originalPrice: 48.00,
-        price: 42.00,
-        pricePrefix: 'From',
-        showCoa: true,
-        batch: 'EL-2026-522',
-        liquidColor: 'clear',
-        visualType: 'vial',
-        imageUrl: '',
-      },
-      {
-        id: 'ipamorelin',
-        name: 'Ipamorelin (5mg)',
-        labelText: 'IPAMORELIN',
-        category: 'peptides',
-        featured: false,
-        discountBadge: '12% OFF',
-        originalPrice: 43.00,
-        price: 38.00,
-        pricePrefix: 'From',
-        showCoa: true,
-        batch: 'EL-2026-530',
-        liquidColor: 'clear',
-        visualType: 'vial',
-        imageUrl: '',
-      },
-      {
-        id: 'semaglutide',
-        name: 'Semaglutide (5mg)',
-        labelText: 'SEMAGLUTIDE',
-        category: 'peptides',
-        featured: false,
-        discountBadge: '15% OFF',
-        originalPrice: 105.00,
-        price: 89.00,
-        pricePrefix: 'From',
-        showCoa: true,
-        batch: 'EL-2026-544',
-        liquidColor: 'clear',
-        visualType: 'vial',
-        imageUrl: '',
-      },
-      {
-        id: 'melanotan-2',
-        name: 'Melanotan II (10mg)',
-        labelText: 'MELANOTAN II',
-        category: 'peptides',
-        featured: false,
-        discountBadge: '11% OFF',
-        originalPrice: 35.00,
-        price: 31.00,
-        pricePrefix: 'From',
-        showCoa: true,
-        batch: 'EL-2026-559',
-        liquidColor: 'clear',
-        visualType: 'vial',
-        imageUrl: '',
-      },
-      {
-        id: 'recon-solution',
-        name: 'Reconstitution Solution 10mL',
-        labelText: 'RECON 10ML',
-        category: 'supplies',
-        featured: false,
-        discountBadge: '9% OFF',
-        originalPrice: 17.55,
-        price: 15.95,
-        pricePrefix: 'From',
-        showCoa: false,
-        batch: 'EL-2026-600',
-        liquidColor: 'clear',
-        visualType: 'vial',
-        imageUrl: '',
-      },
+        discount: '13% OFF',
+        mg: '10MG',
+        image: 'img/MOTSC.jpeg',
+        vialImage: 'img/MOTSCtransparent.png'
+      }
     ];
 
-    /**
-     * Generates a realistic studio SVG illustration of an EmboldenLabs vial
-     * sitting on an angled light-grey studio plinth, matching the reference aesthetic.
-     */
-    function renderVialSvg(product) {
-      if (product.imageUrl) {
-        return `<img src="${product.imageUrl}" alt="${product.name}" class="w-full h-full object-contain p-4 transition-transform duration-300 group-hover:scale-105" />`;
+    const QUALITY_TABS = {
+      potency: {
+        title: 'Verified Potency',
+        pill: '🔬 HPLC Analysis',
+        desc: 'Every vial is tested to confirm it contains exactly what the label says — down to the microgram.',
+        callout: '<strong>Why it matters:</strong> no guessing games. You get the exact concentration you paid for, every single time.'
+      },
+      purity: {
+        title: '99%+ Purity Standard',
+        pill: '✓ Mass Spectrometry',
+        desc: 'Independent mass-spec and HPLC chromatograms confirm peptide sequence identity and isolate impurities before release.',
+        callout: '<strong>Why it matters:</strong> cleaner analytical baselines and fewer confounding variables in your in-vitro assays.'
+      },
+      stability: {
+        title: 'Lyophilized Cold-Chain Stability',
+        pill: '❄️ Thermal Packaging',
+        desc: 'Vacuum-sealed lyophilized cakes shipped in insulated mailers protect structural integrity from warehouse to bench.',
+        callout: '<strong>Why it matters:</strong> peptides degrade under heat spikes—proper cold-chain handling preserves active yield.'
+      },
+      safety: {
+        title: 'Sterile Handling & Screening',
+        pill: '🛡 Lab Screened',
+        desc: 'Manufactured under controlled cleanroom protocols and screened for heavy metals and microbial contaminants.',
+        callout: '<strong>Why it matters:</strong> reliable reagent cleanliness protects sensitive cell cultures and laboratory protocols.'
+      },
+      consistency: {
+        title: 'Batch-to-Batch Consistency',
+        pill: '📊 Lot Tracked',
+        desc: 'Every lot is serialized and archived against reference standards so repeat orders match prior experimental runs.',
+        callout: '<strong>Why it matters:</strong> reproducible research requires reagents that behave identically from month to month.'
       }
+    };
 
-      if (product.visualType === 'case') {
-        return `
-          <svg viewBox="0 0 240 260" class="w-full h-full transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
-            <!-- Angled Studio Plinth -->
-            <polygon points="0,205 240,190 240,260 0,260" fill="#E6E4EC"/>
-            <polygon points="0,205 240,190 240,198 0,213" fill="#D2CFD9"/>
-            <!-- Soft Contact Shadow -->
-            <ellipse cx="120" cy="204" rx="68" ry="10" fill="#1E1B4B" fill-opacity="0.18"/>
-            <!-- Protective Blue Zippered Case -->
-            <rect x="46" y="64" width="148" height="140" rx="34" fill="#1D64D8" stroke="#0F2A5A" stroke-width="4"/>
-            <rect x="52" y="70" width="136" height="128" rx="28" fill="url(#caseGrad)" stroke="#3B82F6" stroke-width="1.5"/>
-            <!-- Subtle Grid Texture -->
-            <rect x="60" y="78" width="120" height="112" rx="22" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-dasharray="3 3"/>
-            <!-- Zipper Pull -->
-            <rect x="172" y="57" width="14" height="8" rx="3" fill="#111827"/>
-            <!-- EmboldenLabs White Mark -->
-            <g transform="translate(88, 114)" fill="#FFFFFF">
-              <text x="32" y="16" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" letter-spacing="1">EL</text>
-              <text x="32" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="8.5" letter-spacing="1.5" opacity="0.9">EMBOLDEN LABS</text>
-            </g>
-            <defs>
-              <linearGradient id="caseGrad" x1="52" y1="70" x2="188" y2="198" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#3B82F6"/>
-                <stop offset="1" stop-color="#1E40AF"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        `;
-      }
+    const cart = JSON.parse(localStorage.getItem('embolden_cart') || '{}');
+    const grid = document.getElementById('product-grid');
+    const emptySearch = document.getElementById('empty-search');
+    const searchInput = document.getElementById('search-input');
+    const overlay = document.getElementById('overlay');
+    const drawer = document.getElementById('drawer');
+    const drawerItems = document.getElementById('drawer-items');
+    const cartCountEl = document.getElementById('cart-count');
+    const cartTotalEl = document.getElementById('cart-total');
+    const coaModal = document.getElementById('coa-modal');
 
-      const isBlue = product.liquidColor === 'blue';
-      const liquidTop = isBlue ? '#1D4ED8' : '#E5E7EB';
-      const liquidMid = isBlue ? '#0B23A8' : '#F3F4F6';
-      const liquidBot = isBlue ? '#07177A' : '#D1D5DB';
-      const fontSize = product.labelText.length > 10 ? '10.5' : product.labelText.length > 7 ? '12.5' : '15.5';
-
-      return `
-        <svg viewBox="0 0 240 270" class="w-full h-full transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="cap-${product.id}" x1="78" y1="0" x2="162" y2="0" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#6B7280"/>
-              <stop offset="0.3" stop-color="#E5E7EB"/>
-              <stop offset="0.6" stop-color="#9CA3AF"/>
-              <stop offset="1" stop-color="#4B5563"/>
-            </linearGradient>
-            <linearGradient id="liq-${product.id}" x1="65" y1="95" x2="175" y2="235" gradientUnits="userSpaceOnUse">
-              <stop stop-color="${liquidTop}"/>
-              <stop offset="0.55" stop-color="${liquidMid}"/>
-              <stop offset="1" stop-color="${liquidBot}"/>
-            </linearGradient>
-            <linearGradient id="glass-${product.id}" x1="62" y1="0" x2="178" y2="0" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#FFFFFF" stop-opacity="0.7"/>
-              <stop offset="0.2" stop-color="#FFFFFF" stop-opacity="0.15"/>
-              <stop offset="0.82" stop-color="#111827" stop-opacity="0.08"/>
-              <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.5"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Angled Studio Plinth -->
-          <polygon points="0,224 240,206 240,270 0,270" fill="#ECEEF2"/>
-          <polygon points="0,224 240,206 240,213 0,231" fill="#D6D9E0"/>
-          <!-- Contact Shadow -->
-          <ellipse cx="122" cy="228" rx="54" ry="8" fill="#0F172A" fill-opacity="0.22"/>
-
-          <!-- Vial Neck -->
-          <rect x="93" y="54" width="54" height="24" fill="#F8FAFC" stroke="#9CA3AF" stroke-width="1.2"/>
-          <rect x="96" y="54" width="48" height="7" fill="#1F2937"/>
-
-          <!-- Aluminum Crimp Cap -->
-          <rect x="81" y="26" width="78" height="29" rx="5" fill="url(#cap-${product.id})" stroke="#4B5563" stroke-width="1"/>
-          <ellipse cx="120" cy="26" rx="39" ry="5" fill="#D1D5DB" stroke="#6B7280" stroke-width="0.8"/>
-
-          <!-- Glass Vial Body -->
-          <path d="M93 76 C93 84, 66 86, 66 106 L66 212 C66 224, 78 228, 120 228 C162 228, 174 224, 174 212 L174 106 C174 86, 147 84, 147 76 Z" fill="#F9FAFB" stroke="#9CA3AF" stroke-width="1.4"/>
-
-          <!-- Liquid Fill -->
-          <path d="M68 112 L172 112 L172 210 C172 220, 160 224, 120 224 C80 224, 68 220, 68 210 Z" fill="url(#liq-${product.id})" fill-opacity="${isBlue ? '0.94' : '0.65'}"/>
-          <ellipse cx="120" cy="112" rx="52" ry="5.5" fill="${isBlue ? '#3B82F6' : '#FFFFFF'}" fill-opacity="${isBlue ? '0.65' : '0.8'}"/>
-
-          <!-- White EmboldenLabs Label -->
-          <rect x="66.5" y="118" width="107" height="84" fill="#FFFFFF"/>
-          <!-- Subtle Label Edge Shading -->
-          <rect x="66.5" y="118" width="12" height="84" fill="#000000" fill-opacity="0.04"/>
-          <rect x="161.5" y="118" width="12" height="84" fill="#000000" fill-opacity="0.06"/>
-
-          <!-- EL Logo on Label -->
-          <text x="120" y="138" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14" fill="#111111" letter-spacing="0.5">EL</text>
-
-          <!-- Compound Name -->
-          <text x="120" y="160" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="${fontSize}" fill="#111111">${product.labelText}</text>
-
-          <!-- Black Bar: RESEARCH GRADE PEPTIDE -->
-          <rect x="76" y="170" width="88" height="11" fill="#111111"/>
-          <text x="120" y="177.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="5.6" fill="#FFFFFF" letter-spacing="0.4">RESEARCH GRADE PEPTIDE</text>
-
-          <!-- Bottom Fine Print -->
-          <text x="120" y="188.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="5.2" fill="#111111">RESEARCH USE ONLY</text>
-          <text x="120" y="195.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="4.6" fill="#374151">NOT FOR HUMAN CONSUMPTION</text>
-
-          <!-- Glass Specular Highlight -->
-          <path d="M74 104 L74 214" stroke="#FFFFFF" stroke-width="4" stroke-opacity="0.5" stroke-linecap="round"/>
-          <path d="M93 76 C93 84, 66 86, 66 106 L66 212 C66 224, 78 228, 120 228 C162 228, 174 224, 174 212 L174 106 C174 86, 147 84, 147 76 Z" fill="url(#glass-${product.id})" pointer-events="none"/>
-        </svg>
-      `;
+    function saveCart() {
+      localStorage.setItem('embolden_cart', JSON.stringify(cart));
     }
 
-    /**
-     * Renders a single product card matching neurolabsresearch.com's exact card layout
-     */
-    function createProductCardHtml(p, isCarouselItem = false) {
-      const cardBorder = p.isDailyPromo
-        ? 'ring-2 ring-blue-500/40 border-blue-200'
-        : 'border-gray-200/80 hover:border-gray-300';
+    function renderProducts(query = '') {
+      const q = query.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p =>
+        p.name.toLowerCase().includes(q) || p.subtitle.toLowerCase().includes(q)
+      );
 
-      const studioClass = p.isDailyPromo ? 'studio-bg-promo' : 'studio-bg';
-      const widthClass = isCarouselItem ? 'min-w-[240px] sm:min-w-[250px] lg:min-w-0 snap-start' : '';
-
-      return `
-        <article class="group bg-white rounded-2xl border ${cardBorder} flex flex-col overflow-hidden transition-all duration-200 hover:shadow-md ${widthClass}">
-          <!-- Studio Image Box -->
-          <div class="relative aspect-[4/4.3] ${studioClass} overflow-hidden">
-            ${renderVialSvg(p)}
-
-            <!-- Top-Left Pill Badge -->
-            ${p.promoTopLeft ? `
-              <span class="absolute top-3 left-3 bg-[#1A66DB] text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
-                ${p.promoTopLeft}
-              </span>
-            ` : p.discountBadge ? `
-              <span class="absolute top-3 left-3 bg-[#1A66DB] text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
-                ${p.discountBadge}
-              </span>
-            ` : ''}
-
-            <!-- Bottom-Right 50% Off Pill (Daily Promo) -->
-            ${p.promoBottomRight ? `
-              <span class="absolute bottom-3 right-3 bg-[#DC3545] text-white text-[10.5px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">
-                ${p.promoBottomRight}
-              </span>
-            ` : ''}
-
-            <!-- Bottom-Left View COA Pill -->
-            ${p.showCoa ? `
-              <button type="button" onclick="openCoaModal('${p.name}', '${p.batch}')" class="absolute bottom-3 left-3 bg-white/95 hover:bg-white text-[#111111] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1 transition-transform hover:scale-105">
-                <svg class="w-3.5 h-3.5 text-[#10B981]" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span class="underline decoration-gray-400 underline-offset-2">View COA</span>
-              </button>
-            ` : ''}
+      grid.innerHTML = filtered.map(p => `
+        <article class="product-card">
+          <div class="media-box">
+            <span class="discount-pill">${p.discount}</span>
+            <a href="product.html?id=${p.id}" class="card-link">
+              <img src="${p.image}" alt="${p.name} vial" loading="lazy" />
+              <span class="hover-cta">View Details →</span>
+            </a>
+            <button class="coa-pill" type="button" data-coa="${p.id}">
+              <span class="check">✓</span> <span class="underline">View COA</span>
+            </button>
           </div>
-
-          <!-- Card Details -->
-          <div class="p-4 flex-1 flex flex-col">
-            <h3 class="font-display text-[15px] font-extrabold text-[#111111] leading-snug">${p.name}</h3>
-
-            <div class="mt-1.5 flex items-baseline gap-1.5 text-sm">
-              ${p.pricePrefix ? `<span class="text-xs text-gray-500 font-medium">${p.pricePrefix}</span>` : ''}
-              ${p.originalPrice ? `<span class="text-xs text-gray-400 line-through font-medium">$${p.originalPrice.toFixed(2)}</span>` : ''}
-              <span class="font-extrabold text-[#111111]">$${p.price.toFixed(2)}</span>
+          <div class="card-body">
+            <a href="product.html?id=${p.id}" class="product-name">${p.name}</a>
+            <div class="product-sub">${p.subtitle}</div>
+            <div class="price-row">
+              <span class="price-from">From</span>
+              <span class="price-old">$${p.oldPrice.toFixed(2)}</span>
+              <span class="price-now">$${p.price.toFixed(2)}</span>
             </div>
-
-            ${p.countdown ? `
-              <div class="mt-2">
-                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#111111] bg-gray-100 px-2.5 py-1 rounded-full">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#111111]"></span>
-                  ${p.countdown}
-                </span>
-              </div>
-            ` : ''}
-
-            <div class="mt-auto pt-4">
-              <button type="button" onclick="addToCart('${p.id}')" class="w-full bg-[#111111] hover:bg-[#262626] active:scale-[0.98] text-white text-xs font-bold py-2.5 rounded-full transition-all">
-                Add to Cart
-              </button>
-            </div>
+            <button class="add-btn" type="button" data-add="${p.id}">Add to Cart</button>
           </div>
         </article>
-      `;
+      `).join('');
+
+      emptySearch.style.display = filtered.length ? 'none' : 'block';
     }
 
-    // =========================================================================
-    // STATE & RENDERING
-    // =========================================================================
-    let activeCategory = 'all';
-    let searchQuery = '';
-    const cart = {};
+    function renderCart() {
+      const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
+      let total = 0;
+      let count = 0;
 
-    function renderFeatured() {
-      const container = document.getElementById('featured-grid');
-      const featuredProducts = PRODUCTS.filter(p => p.featured);
-      container.innerHTML = featuredProducts.map(p => createProductCardHtml(p, true)).join('');
-    }
-
-    function renderCatalog() {
-      const container = document.getElementById('catalog-grid');
-      const emptyEl = document.getElementById('catalog-empty');
-
-      const filtered = PRODUCTS.filter(p => {
-        const matchesCat = activeCategory === 'all' || p.category === activeCategory;
-        const matchesQuery = !searchQuery || p.name.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchesCat && matchesQuery;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = '';
-        emptyEl.classList.remove('hidden');
+      if (!entries.length) {
+        drawerItems.innerHTML = '<div class="empty-cart">Your cart is empty.<br>Add a compound to get started.</div>';
       } else {
-        emptyEl.classList.add('hidden');
-        container.innerHTML = filtered.map(p => createProductCardHtml(p, false)).join('');
-      }
-    }
-
-    // =========================================================================
-    // CART LOGIC
-    // =========================================================================
-    function addToCart(productId) {
-      cart[productId] = (cart[productId] || 0) + 1;
-      updateCartUI();
-      const product = PRODUCTS.find(p => p.id === productId);
-      showToast(`Added ${product.name} to cart`);
-    }
-
-    function changeQty(productId, delta) {
-      cart[productId] = Math.max(0, (cart[productId] || 0) + delta);
-      if (cart[productId] === 0) delete cart[productId];
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const listEl = document.getElementById('cart-items-list');
-      const countEl = document.getElementById('header-cart-count');
-      const subtotalEl = document.getElementById('cart-subtotal');
-
-      const entries = Object.entries(cart);
-      let totalQty = 0;
-      let subtotal = 0;
-
-      if (entries.length === 0) {
-        listEl.innerHTML = `
-          <div class="text-center py-16">
-            <p class="text-sm font-bold text-[#111111]">Your cart is empty</p>
-            <p class="text-xs text-gray-500 mt-1">Add research compounds to get started.</p>
-          </div>
-        `;
-      } else {
-        listEl.innerHTML = entries.map(([id, qty]) => {
-          const p = PRODUCTS.find(item => item.id === id);
-          if (!p) return '';
-          totalQty += qty;
-          subtotal += p.price * qty;
+        drawerItems.innerHTML = entries.map(([id, qty]) => {
+          const [productId, ...mgParts] = id.split('::');
+          const item = PRODUCTS.find(p => p.id === productId);
+          if (!item) return '';
+          const mg = mgParts.join('::') || item.mg;
+          total += item.price * qty;
+          count += qty;
           return `
-            <div class="flex items-center justify-between gap-3 pb-4 border-b border-gray-100">
-              <div>
-                <h4 class="text-sm font-bold text-[#111111]">${p.name}</h4>
-                <p class="text-xs text-gray-500">$${p.price.toFixed(2)} each</p>
+            <div class="cart-row">
+              <img class="cart-thumb" src="${item.vialImage}" alt="${item.name} vial" />
+              <div class="cart-info">
+                <div class="cart-info-name">${item.name}</div>
+                <div class="cart-info-mg">${mg} · ${qty} ${qty === 1 ? 'vial' : 'vials'}</div>
+                <div class="cart-info-price">$${item.price.toFixed(2)} each</div>
               </div>
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="changeQty('${id}', -1)" class="w-7 h-7 rounded-full border border-gray-300 flex items-center justify-center text-sm font-bold hover:bg-gray-100">−</button>
-                <span class="text-xs font-bold w-5 text-center">${qty}</span>
-                <button type="button" onclick="changeQty('${id}', 1)" class="w-7 h-7 rounded-full border border-gray-300 flex items-center justify-center text-sm font-bold hover:bg-gray-100">+</button>
+              <div class="qty-ctrl">
+                <button type="button" data-qty="${id}" data-delta="-1">−</button>
+                <span class="mono">${qty}</span>
+                <button type="button" data-qty="${id}" data-delta="1">+</button>
               </div>
             </div>
           `;
         }).join('');
+
+        const upsellItems = PRODUCTS.slice(0, 3);
+        drawerItems.innerHTML += `
+          <div class="cart-upsells">
+            <div class="cart-upsells-head">Frequently bought together</div>
+            <div class="cart-upsell-track">
+              ${upsellItems.map(item => `
+                <article class="cart-upsell-card">
+                  <img src="${item.vialImage}" alt="${item.name} ${item.mg} vial" />
+                  <div>
+                    <strong>${item.name}</strong>
+                    <span class="cart-upsell-mg">${item.mg} Vial</span>
+                    <span>$${item.price.toFixed(2)}</span>
+                  </div>
+                  <button type="button" data-upsell="${item.id}">Add</button>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        `;
       }
 
-      countEl.textContent = totalQty;
-      subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
-    }
-
-    function toggleCart(open) {
-      const drawer = document.getElementById('cart-drawer');
-      const overlay = document.getElementById('cart-overlay');
-      if (open) {
-        drawer.classList.remove('translate-x-full');
-        overlay.classList.remove('opacity-0', 'pointer-events-none');
+      cartCountEl.textContent = count;
+      cartTotalEl.textContent = '$' + total.toFixed(2);
+      document.getElementById('cart-drawer-title').textContent = `Your Cart (${count})`;
+      document.getElementById('cart-grand-total').textContent = '$' + total.toFixed(2);
+      const meter = document.getElementById('cart-gift-fill');
+      const giftStatus = document.getElementById('cart-gift-status');
+      if (total >= 200) {
+        meter.style.width = '100%';
+        giftStatus.textContent = 'Free 2-Day Shipping included';
+      } else if (total >= 100) {
+        meter.style.width = '50%';
+        giftStatus.textContent = 'Free 2-Day Shipping unlocked at $200';
       } else {
-        drawer.classList.add('translate-x-full');
-        overlay.classList.add('opacity-0', 'pointer-events-none');
+        meter.style.width = Math.min((total / 200) * 100, 50) + '%';
+        giftStatus.textContent = `Add $${(100 - total).toFixed(2)} more for free shipping`;
       }
     }
 
-    // =========================================================================
-    // COA MODAL & TOAST
-    // =========================================================================
-    function openCoaModal(name, batch) {
-      document.getElementById('coa-compound-name').textContent = name;
-      document.getElementById('coa-batch-id').textContent = batch || 'EL-2026-PENDING';
-      const modal = document.getElementById('coa-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+    function openCart() {
+      coaModal.classList.remove('open');
+      drawer.classList.add('open');
+      overlay.classList.add('open');
     }
 
-    function closeCoaModal() {
-      const modal = document.getElementById('coa-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+    function closeAll() {
+      drawer.classList.remove('open');
+      coaModal.classList.remove('open');
+      overlay.classList.remove('open');
     }
 
-    let toastTimer;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-      }, 2600);
+    function openCoa(id) {
+      const item = PRODUCTS.find(p => p.id === id) || PRODUCTS[0];
+      document.getElementById('coa-title').textContent = item.name + ' — COA';
+      document.getElementById('coa-name').textContent = item.name;
+      document.getElementById('coa-size').textContent = item.subtitle;
+      drawer.classList.remove('open');
+      coaModal.classList.add('open');
+      overlay.classList.add('open');
     }
 
-    // =========================================================================
-    // EVENT LISTENERS
-    // =========================================================================
-    document.getElementById('open-cart-btn').addEventListener('click', () => toggleCart(true));
-    document.getElementById('close-cart-btn').addEventListener('click', () => toggleCart(false));
-    document.getElementById('cart-overlay').addEventListener('click', () => toggleCart(false));
-
-    document.getElementById('checkout-btn').addEventListener('click', () => {
-      if (Object.keys(cart).length === 0) {
-        showToast('Your cart is currently empty.');
-        return;
-      }
-      if (!document.getElementById('research-confirm-checkbox').checked) {
-        showToast('Please confirm the Research Use Only checkbox first.');
-        return;
-      }
-      Object.keys(cart).forEach(k => delete cart[k]);
-      updateCartUI();
-      toggleCart(false);
-      showToast('Order submitted! Research confirmation sent.');
-    });
-
-    // Category Filters
-    document.querySelectorAll('.filter-pill').forEach(btn => {
+    // Quality Tabs
+    document.querySelectorAll('.q-tab').forEach(btn => {
       btn.addEventListener('click', () => {
-        activeCategory = btn.dataset.category;
-        document.querySelectorAll('.filter-pill').forEach(b => {
-          b.className = 'filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all bg-white text-gray-700 border border-gray-200 hover:border-gray-400';
-        });
-        btn.className = 'filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all bg-[#111111] text-white';
-        renderCatalog();
+        document.querySelectorAll('.q-tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        const data = QUALITY_TABS[btn.getAttribute('data-tab')];
+        document.getElementById('q-panel-title').textContent = data.title;
+        document.getElementById('q-panel-pill').textContent = data.pill;
+        document.getElementById('q-panel-desc').textContent = data.desc;
+        document.getElementById('q-panel-callout').innerHTML = data.callout;
       });
     });
 
-    // Live Search
-    const searchToggleBtn = document.getElementById('search-toggle-btn');
-    const searchContainer = document.getElementById('search-bar-container');
-    const searchInput = document.getElementById('live-search-input');
-    const clearSearchBtn = document.getElementById('clear-search-btn');
-
-    searchToggleBtn.addEventListener('click', () => {
-      searchContainer.classList.toggle('hidden');
-      if (!searchContainer.classList.contains('hidden')) searchInput.focus();
+    // FAQ Accordion
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
     });
 
-    searchInput.addEventListener('input', e => {
-      searchQuery = e.target.value.trim();
-      clearSearchBtn.classList.toggle('hidden', !searchQuery);
-      renderCatalog();
-      if (searchQuery) {
-        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    grid.addEventListener('click', (e) => {
+      const addBtn = e.target.closest('[data-add]');
+      if (addBtn) {
+        const id = addBtn.getAttribute('data-add');
+        const item = PRODUCTS.find(p => p.id === id);
+        const cartKey = `${id}::${item.mg}`;
+        cart[cartKey] = (cart[cartKey] || 0) + 1;
+        saveCart();
+        renderCart();
+        addBtn.textContent = 'Added ✓';
+        addBtn.classList.add('added');
+        setTimeout(() => {
+          addBtn.textContent = 'Add to Cart';
+          addBtn.classList.remove('added');
+        }, 900);
+        return;
       }
+
+      const coaBtn = e.target.closest('[data-coa]');
+      if (coaBtn) openCoa(coaBtn.getAttribute('data-coa'));
     });
 
-    clearSearchBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      searchQuery = '';
-      clearSearchBtn.classList.add('hidden');
-      renderCatalog();
+    drawerItems.addEventListener('click', (e) => {
+      const upsellBtn = e.target.closest('[data-upsell]');
+      if (upsellBtn) {
+        const id = upsellBtn.getAttribute('data-upsell');
+        const item = PRODUCTS.find(p => p.id === id);
+        if (item) {
+          const cartKey = `${id}::${item.mg}`;
+          cart[cartKey] = (cart[cartKey] || 0) + 1;
+          saveCart();
+          renderCart();
+        }
+        return;
+      }
+
+      const qtyBtn = e.target.closest('[data-qty]');
+      if (!qtyBtn) return;
+      const id = qtyBtn.getAttribute('data-qty');
+      const delta = parseInt(qtyBtn.getAttribute('data-delta'), 10);
+      cart[id] = Math.max((cart[id] || 0) + delta, 0);
+      saveCart();
+      renderCart();
     });
 
-    // Mobile Menu
-    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-      document.getElementById('mobile-nav').classList.toggle('hidden');
+    document.getElementById('clear-cart').addEventListener('click', () => {
+      Object.keys(cart).forEach(id => delete cart[id]);
+      saveCart();
+      renderCart();
     });
 
-    // Carousel Scroll Buttons
-    document.getElementById('carousel-prev').addEventListener('click', () => {
-      document.getElementById('featured-grid').scrollBy({ left: -280, behavior: 'smooth' });
-    });
-    document.getElementById('carousel-next').addEventListener('click', () => {
-      document.getElementById('featured-grid').scrollBy({ left: 280, behavior: 'smooth' });
+    document.getElementById('cart-coupon-toggle').addEventListener('click', () => {
+      const row = document.getElementById('cart-coupon-row');
+      row.hidden = !row.hidden;
     });
 
-    // Initialize
-    renderFeatured();
-    renderCatalog();
-    updateCartUI();
+    document.getElementById('cart-coupon-apply').addEventListener('click', () => {
+      const input = document.getElementById('cart-coupon-input');
+      if (input.value.trim()) alert('Promo code applied: ' + input.value.trim());
+    });
+
+    searchInput.addEventListener('input', (e) => renderProducts(e.target.value));
+    document.getElementById('open-cart').addEventListener('click', openCart);
+    document.getElementById('open-proof-modal').addEventListener('click', () => openCoa('ghk-cu'));
+    document.getElementById('close-cart').addEventListener('click', closeAll);
+    document.getElementById('close-coa').addEventListener('click', closeAll);
+    overlay.addEventListener('click', closeAll);
+
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      const count = Object.values(cart).reduce((a, b) => a + b, 0);
+      if (!count) return alert('Your cart is empty.');
+      alert('Checkout integration ready — connect your payment processor here.');
+    });
+
+    document.getElementById('reveal-gift-btn').addEventListener('click', () => {
+      document.getElementById('gift-reveal-msg').textContent =
+        'COA Status: Independent HPLC/MS batch testing is currently in progress.';
+    });
+
+    document.getElementById('promo-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      document.getElementById('promo-msg').textContent =
+        'Your 10% code is EMBOLDEN10. Enter it at checkout.';
+      event.target.reset();
+    });
+
+    renderProducts();
+    renderCart();
   </script>
 </body>
 </html>

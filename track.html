@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Your Order - EmboldenLabs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="js/age-gate.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="policy-page-body">
+  <div class="disclaimer-bar">
+    FOR LABORATORY RESEARCH USE ONLY — NOT FOR HUMAN CONSUMPTION — ALL COMPOUNDS SOLD STRICTLY FOR IN-VITRO RESEARCH
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img class="brand-mark" src="img/LOGO.png" alt="EmboldenLabs logo" />
+        <div class="brand-text">EMBOLDEN<span>LABS</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#catalog">Products</a>
+        <a href="coa.html">COAs</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#about">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="coa-nav-cart" href="index.html#catalog">Shop Compounds</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="track-page">
+    <section class="track-section">
+      <div class="wrap">
+        <header class="track-head">
+          <p class="coa-eyebrow">Order support</p>
+          <h1>Track Your Order</h1>
+          <p>Enter your order details below to check the current status of your shipment.</p>
+        </header>
+
+        <div class="track-box">
+          <form class="track-form" id="track-form">
+            <p>To track your order, enter the Order ID from your receipt or confirmation email and the email or phone used at checkout.</p>
+            <div class="track-field">
+              <label for="track-order-id">Order ID</label>
+              <input id="track-order-id" name="order_id" type="text" placeholder="Found in your order confirmation email" required />
+            </div>
+            <div class="track-field">
+              <label for="track-billing">Billing email or phone</label>
+              <input id="track-billing" name="billing" type="text" placeholder="Email or phone used at checkout" required />
+            </div>
+            <button type="submit">Track Order</button>
+          </form>
+          <div class="track-result" id="track-result" role="status" hidden></div>
+        </div>
+
+        <p class="track-more">Still cannot find your invoice? <a href="contact.html">Email our support team</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dark-footer">
+    <div class="wrap">
+      <div class="df-top">
+        <div class="df-brand-col">
+          <a href="index.html" class="brand dark-brand">
+            <img class="brand-mark" src="img/LOGO.png" alt="EmboldenLabs logo" />
+            <div class="brand-text">EMBOLDEN<span>LABS</span></div>
+          </a>
+          <p>EmboldenLabs provides research-use-only compounds with batch-focused quality documentation.</p>
+        </div>
+        <div class="df-col"><h5>POPULAR</h5><a href="index.html#catalog">Shop</a><a href="coa.html">COAs</a></div>
+        <div class="df-col"><h5>USEFUL LINKS</h5><a href="index.html#about">About Us</a><a href="track.html">Track Your Order</a><a href="index.html#faq">FAQ</a></div>
+        <div class="df-col"><h5>COMPLIANCE</h5><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="refunds.html">Refunds &amp; Returns</a><a href="shipping.html">Shipping Policy</a><a href="ruo.html">RUO Agreement</a></div>
+      </div>
+      <div class="df-bottom">
+        <span>© 2026 EmboldenLabs LLC — FOR RESEARCH USE ONLY.</span>
+        <span>NOT FOR HUMAN OR ANIMAL CONSUMPTION</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('track-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const result = document.getElementById('track-result');
+      result.hidden = false;
+      result.textContent = 'Tracking lookup submitted. Enter the complete order ID and billing email or phone used at checkout.';
+    });
+  </script>
+</body>
+</html>
